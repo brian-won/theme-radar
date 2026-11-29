@@ -22909,6 +22909,102 @@
      ]
     }
    ]
+  },
+  "2026-11-27": {
+   "from": "2026-10-26",
+   "to": "2026-11-27",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "반도체 관련주",
+     "stocksToday": 5,
+     "top": [
+      {
+       "rank": 1,
+       "name": "SK하이닉스",
+       "count": 9,
+       "sumValue": 573336,
+       "avgChange": 5.92,
+       "todayChange": 5.41,
+       "todayValue": 32780
+      },
+      {
+       "rank": 2,
+       "name": "SK스퀘어",
+       "count": 9,
+       "sumValue": 67140,
+       "avgChange": 6.62,
+       "todayChange": 5.37,
+       "todayValue": 2759
+      },
+      {
+       "rank": 3,
+       "name": "SK",
+       "count": 8,
+       "sumValue": 7240,
+       "avgChange": 6.68,
+       "todayChange": 10.93,
+       "todayValue": 546
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "로봇",
+     "stocksToday": 11,
+     "top": [
+      {
+       "rank": 1,
+       "name": "로보티즈",
+       "count": 5,
+       "sumValue": 12740,
+       "avgChange": 11.11,
+       "todayChange": 7.84,
+       "todayValue": 1603
+      },
+      {
+       "rank": 2,
+       "name": "레인보우로보틱스",
+       "count": 4,
+       "sumValue": 8280,
+       "avgChange": 13.98,
+       "todayChange": 13.7,
+       "todayValue": 2213
+      },
+      {
+       "rank": 3,
+       "name": "빅웨이브로보틱스",
+       "count": 4,
+       "sumValue": 3913,
+       "avgChange": 21.64,
+       "todayChange": 9.26,
+       "todayValue": 594
+      }
+     ],
+     "tiedOut": [
+      "에스피지"
+     ]
+    },
+    {
+     "rank": 3,
+     "theme": "MLCC(적층세라믹콘덴서)",
+     "stocksToday": 1,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성전기",
+       "count": 3,
+       "sumValue": 35855,
+       "avgChange": 4.7,
+       "todayChange": 4.72,
+       "todayValue": 7321
+      }
+     ],
+     "tiedOut": []
+    }
+   ]
   }
  }
 }
