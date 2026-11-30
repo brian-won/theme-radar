@@ -22830,7 +22830,7 @@
     {
      "rank": 1,
      "theme": "MLCC(적층세라믹콘덴서)",
-     "stocksToday": 2,
+     "stocksToday": 1,
      "top": [
       {
        "rank": 1,
@@ -22840,15 +22840,6 @@
        "avgChange": 4.69,
        "todayChange": 3.97,
        "todayValue": 12185
-      },
-      {
-       "rank": 2,
-       "name": "대주전자재료",
-       "count": 1,
-       "sumValue": 1373,
-       "avgChange": 12.34,
-       "todayChange": 12.34,
-       "todayValue": 1373
       }
      ],
      "tiedOut": []
@@ -22953,7 +22944,7 @@
     {
      "rank": 2,
      "theme": "로봇",
-     "stocksToday": 11,
+     "stocksToday": 12,
      "top": [
       {
        "rank": 1,
@@ -23000,6 +22991,109 @@
        "avgChange": 4.7,
        "todayChange": 4.72,
        "todayValue": 7321
+      }
+     ],
+     "tiedOut": []
+    }
+   ]
+  },
+  "2026-11-30": {
+   "from": "2026-10-27",
+   "to": "2026-11-30",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "반도체 관련주",
+     "stocksToday": 5,
+     "top": [
+      {
+       "rank": 1,
+       "name": "SK하이닉스",
+       "count": 10,
+       "sumValue": 692024,
+       "avgChange": 6.58,
+       "todayChange": 12.52,
+       "todayValue": 118688
+      },
+      {
+       "rank": 2,
+       "name": "SK스퀘어",
+       "count": 10,
+       "sumValue": 76399,
+       "avgChange": 7.28,
+       "todayChange": 13.25,
+       "todayValue": 9259
+      },
+      {
+       "rank": 3,
+       "name": "SK",
+       "count": 9,
+       "sumValue": 8876,
+       "avgChange": 7.04,
+       "todayChange": 9.85,
+       "todayValue": 1636
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "로봇",
+     "stocksToday": 11,
+     "top": [
+      {
+       "rank": 1,
+       "name": "레인보우로보틱스",
+       "count": 5,
+       "sumValue": 13425,
+       "avgChange": 12.91,
+       "todayChange": 8.66,
+       "todayValue": 5145
+      },
+      {
+       "rank": 2,
+       "name": "삼현",
+       "count": 5,
+       "sumValue": 9635,
+       "avgChange": 10.47,
+       "todayChange": 14.71,
+       "todayValue": 4413
+      },
+      {
+       "rank": 3,
+       "name": "에스피지",
+       "count": 5,
+       "sumValue": 5280,
+       "avgChange": 9.88,
+       "todayChange": 6.02,
+       "todayValue": 1543
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "MLCC(적층세라믹콘덴서)",
+     "stocksToday": 2,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성전기",
+       "count": 4,
+       "sumValue": 54600,
+       "avgChange": 6.36,
+       "todayChange": 11.33,
+       "todayValue": 18745
+      },
+      {
+       "rank": 2,
+       "name": "대주전자재료",
+       "count": 1,
+       "sumValue": 857,
+       "avgChange": 12.5,
+       "todayChange": 12.5,
+       "todayValue": 857
       }
      ],
      "tiedOut": []
