@@ -23099,6 +23099,102 @@
      "tiedOut": []
     }
    ]
+  },
+  "2026-12-01": {
+   "from": "2026-10-28",
+   "to": "2026-12-01",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "반도체 관련주",
+     "stocksToday": 4,
+     "top": [
+      {
+       "rank": 1,
+       "name": "SK하이닉스",
+       "count": 10,
+       "sumValue": 731050,
+       "avgChange": 6.2,
+       "todayChange": 3.96,
+       "todayValue": 102038
+      },
+      {
+       "rank": 2,
+       "name": "SK스퀘어",
+       "count": 10,
+       "sumValue": 75210,
+       "avgChange": 6.71,
+       "todayChange": 5.58,
+       "todayValue": 7769
+      },
+      {
+       "rank": 3,
+       "name": "SK",
+       "count": 9,
+       "sumValue": 8996,
+       "avgChange": 6.5,
+       "todayChange": 4.93,
+       "todayValue": 1360
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "MLCC(적층세라믹콘덴서)",
+     "stocksToday": 1,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성전기",
+       "count": 5,
+       "sumValue": 74112,
+       "avgChange": 6.02,
+       "todayChange": 4.7,
+       "todayValue": 19512
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "보안주(정보)",
+     "stocksToday": 4,
+     "top": [
+      {
+       "rank": 1,
+       "name": "안랩",
+       "count": 4,
+       "sumValue": 17642,
+       "avgChange": 13.79,
+       "todayChange": 3.82,
+       "todayValue": 3435
+      },
+      {
+       "rank": 2,
+       "name": "엑스게이트",
+       "count": 2,
+       "sumValue": 3440,
+       "avgChange": 4.63,
+       "todayChange": 5.93,
+       "todayValue": 2721
+      },
+      {
+       "rank": 3,
+       "name": "아이씨티케이",
+       "count": 1,
+       "sumValue": 1826,
+       "avgChange": 22.63,
+       "todayChange": 22.63,
+       "todayValue": 1826
+      }
+     ],
+     "tiedOut": [
+      "드림시큐리티"
+     ]
+    }
+   ]
   }
  }
 }

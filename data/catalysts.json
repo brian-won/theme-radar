@@ -1,6 +1,6 @@
 {
   "_note": "캘린더 탭 이벤트 원본. 형식·갱신 규칙은 skills/catalyst-calendar/SKILL.md. date/time은 현지 날짜·시각(tz: ET=미국 동부, KST, CET, JST, PT). 한국 시간(kst)은 build_dashboard.py가 계산해 넣으므로 여기 적지 않는다. metrics[].actual은 발표 전 null, 발표 후 값을 채운다. stars(1~3)는 시장 가격 영향 순 중요도(Claude 1차 판단). 사용자가 바꾼 등급은 starRules[series]에 저장하고 같은 series의 이후 이벤트에도 적용한다.",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "macroMonths": [
     "2026-11",
     "2026-12"
@@ -159,28 +159,35 @@
       "country": "KR",
       "stars": 2,
       "series": "kr-export",
-      "confirmed": false,
+      "confirmed": true,
       "title": "한국 11월 수출입동향",
       "metrics": [
         {
           "label": "수출 증감률(전년비)",
           "unit": "%",
           "forecast": null,
-          "previous": null,
-          "actual": null
+          "previous": 93.7,
+          "actual": 100.2
         },
         {
           "label": "반도체 수출 증감률",
           "unit": "%",
           "forecast": null,
-          "previous": null,
-          "actual": null
+          "previous": 259,
+          "actual": 264.9
         }
       ],
       "note": "매월 1일 발표하는 관행 기준. 날짜는 산업통상부 보도 일정으로 다시 확인할 것.",
       "addedOn": "2026-11-24",
       "addedFrom": "월간 매크로",
-      "result": null
+      "result": {
+        "summary": "11월 수출이 1,216.4억 달러로 전년보다 100.2% 늘어 월간 역대 최대를 기록했다. 반도체 수출이 629.8억 달러(264.9%↑)로 처음 전체의 절반(51.8%)을 넘었고, 무역수지는 486.1억 달러 흑자였다.",
+        "source": {
+          "label": "한국경제 — 11월 수출 또 역대 최대",
+          "url": "https://www.hankyung.com/article/2026120126111"
+        },
+        "checkedOn": "2026-12-01"
+      }
     },
     {
       "id": "2026-12-01-us-jolts-oct",
