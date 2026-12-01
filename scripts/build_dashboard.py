@@ -314,6 +314,18 @@ def main():
     if missing_flows:
         print(f"경고: 거래주체별 순매수가 없는 리포트 날짜 {len(missing_flows)}개 — python scripts/fetch_investor_flows.py 실행 필요: {missing_flows}")
 
+    # 선물 포지션 분석(2026-12-01): 자동 분석(futures_position.py) + 그날 해석(futures_notes.json, LLM)
+    fp_path, fn_path = ROOT / "data" / "futures_position.json", ROOT / "data" / "futures_notes.json"
+    futures_days = json.loads(fp_path.read_text(encoding="utf-8"))["days"] if fp_path.exists() else {}
+    futures_notes = json.loads(fn_path.read_text(encoding="utf-8"))["days"] if fn_path.exists() else {}
+    fut_flow_dates = sorted(d for d, v in investor_flows["days"].items() if v.get("fut"))
+    if fut_flow_dates:
+        last_fut = fut_flow_dates[-1]
+        if last_fut not in futures_days:
+            print(f"경고(선물 포지션): {last_fut} 자동 분석이 없습니다 — python scripts/futures_position.py 실행 필요")
+        if last_fut not in futures_notes:
+            print(f"경고(선물 포지션): {last_fut} 해석이 data/futures_notes.json에 없습니다 — daily-market-report 3-3 단계")
+
     # 분석 탭(백테스트): 조각 목록 요약 + 기법별 기본값 결과. 둘 다 없어도 빌드는 되고 화면이 안내 문구를 보여 준다
     bt_meta = load_bt_meta(BT_META)
     bt_defaults = json.loads(BT_DEFAULTS.read_text(encoding="utf-8")) if BT_DEFAULTS.exists() else None
@@ -334,6 +346,8 @@ def main():
         "    usPrices: " + json.dumps(us_prices, ensure_ascii=False) + ",\n"
         "    usKrMap: " + json.dumps(us_kr, ensure_ascii=False) + ",\n"
         "    investorFlows: " + json.dumps({"order": investor_flows["order"], "days": investor_flows["days"]}, ensure_ascii=False, separators=(",", ":")) + ",\n"
+        "    futuresPosition: " + json.dumps(futures_days, ensure_ascii=False, separators=(",", ":")) + ",\n"
+        "    futuresNotes: " + json.dumps(futures_notes, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ",\n"
         "    marketHistory: " + json.dumps(market_history, ensure_ascii=False, separators=(",", ":")) + ",\n"
         "    btMeta: " + json.dumps(bt_meta, ensure_ascii=False, separators=(",", ":")) + ",\n"
         "    btDefaults: " + json.dumps(bt_defaults, ensure_ascii=False, separators=(",", ":")) + ",\n"
@@ -374,6 +388,7 @@ def main():
     print(f"           {PAGES_OUTPUT} (GitHub Pages용, 동일 내용)")
     print(f"  거래일 {len(daily_reports)}개, 누적 종목 {total_stocks}개, 테마 로그 {len(daily_detail)}일치")
     print(f"  시황 과거 지수 {len(market_history)}일치 ({market_history[0]['date'] if market_history else None} ~ {market_history[-1]['date'] if market_history else None})")
+    print(f"  선물 포지션 분석 {len(futures_days)}일치, 해석 {len(futures_notes)}일 (최근 {max(futures_notes) if futures_notes else None})")
     print(f"  거래주체별 순매수 {len(investor_flows['days'])}일치 (최근 {max(investor_flows['days']) if investor_flows['days'] else None})")
     print(f"  분석 탭: 시세 조각 {len(bt_meta['months']) if bt_meta else 0}개월(기준일 {bt_meta['asOf'] if bt_meta else None}, {bt_meta['tickers'] if bt_meta else 0}종목), "
           f"기본값 결과 {len(bt_defaults.get('strategies', {})) if bt_defaults else 0}개 기법")

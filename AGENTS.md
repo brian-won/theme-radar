@@ -23,12 +23,13 @@ python scripts/fetch_recent_prices.py --today   # 그날 큰 틀 1~4위 그룹�
 python scripts/fetch_recent_prices.py        # 관심종목 탭 전 종목 최근 5거래일 시세(KIS KRX+NXT 통합)·코스피/코스닥 구분 → data/recent_prices.json (**사용자가 요청할 때만 실행**, 2026-11-13 사용자 지시, 약 5분)
 python scripts/fetch_us_prices.py            # 관심종목(해외) 탭용 미국 종목 최근 5거래일 시세(KIS 해외주식) → data/us_recent_prices.json (빌드 전 실행, 약 2분)
 python scripts/fetch_investor_flows.py [YYYYMMDD]   # 시황 탭 거래주체별 순매수(코스피·코스닥=KRX, 코스피200 선물·콜·풋=KIS) → data/investor_flows.json (빠진 리포트 날짜+해당일 갱신, 빌드 전 실행)
+python scripts/futures_position.py            # 선물 포지션 분석(근월물·베이시스·프로그램 차익/비차익·미결제약정 + 날짜별 자동 분석) → data/futures_position.json (**일일 스크리닝 때 매번, fetch_investor_flows.py 뒤·장 마감 후**, 그날 해석은 data/futures_notes.json, 약 10초)
 python scripts/backfill_market_history.py 20260102 20260903   # 시황 탭 과거 지수만(스크리닝 없는 날) → data/market_history.json (리포트·통계 탭 영향 없음, --check로 daily_reports 값과 대조, --fill-reports로 daily_reports에 빠진 120일선 등 채움)
 python scripts/fetch_bt_raw.py 20231101 YYYYMMDD   # 분석 탭 백테스트 원본 시세(KRX 일봉·수급·지수) → data/backtest/raw (**사용자가 요청할 때만 실행**, 이어받기)
 python scripts/build_bt_data.py              # 원본 → 분석 탭 시세 조각 docs/bt/*.js (+ dashboard/bt 로컬 복사본, git 제외)
 node scripts/bt_run.js --defaults            # 20개 기법 기본값 결과 → data/bt_defaults.json (조각을 새로 만든 뒤, 빌드 전에 실행)
 node --test tests/bt                         # 백테스트 엔진 테스트(dashboard/bt/engine.js·strategies.js 를 고치면 반드시 실행)
-python -m unittest discover -s tests/py      # 파이썬 테스트: 종목 분석 대상·기술적 분석·캘린더(한국 시간·별점)·문서 변환(scripts/thesis_targets.py·tech_check.py·build_dashboard.py를 고치면 반드시 실행)
+python -m unittest discover -s tests/py      # 파이썬 테스트: 종목 분석 대상·기술적 분석·선물 포지션·캘린더(한국 시간·별점)·문서 변환(scripts/thesis_targets.py·tech_check.py·build_dashboard.py를 고치면 반드시 실행)
 python scripts/build_dashboard.py            # data/*.json → dashboard/index.html + docs/index.html (GitHub Pages 배포용, 내용 동일. 백테스트 엔진·기본값 결과도 내장)
 git add -A && git commit -m "..." && git push    # docs/index.html 갱신을 실제 배포(https://brian-won.github.io/theme-radar/)에 반영하려면 푸시까지 해야 함
 # 필요 환경변수: KRX_ID, KRX_PW (data.krx.co.kr 회원) / KIS_APP_KEY, KIS_APP_SECRET (KIS 모의투자, 애프터마켓+NXT 통합 보정·관심종목 5일 시세에 사용)
@@ -51,10 +52,11 @@ docs/product-spec.md       # 기능 명세, 완료 정의(Definition of Done)
 docs/security.md           # 인증/권한, 민감정보 처리, 데이터 보호
 skills/                    # 재사용 가능한 작업 절차 (SKILL.md 표준)
   ├── skill-creator/         # 새 스킬 생성/수정 방법
-  ├── daily-market-report/   # 일일 시황 스크리닝→Notion 기록→대시보드 갱신 전체 절차 (상승 이유 출처·인포스탁 소급 검증·추정 종목 규칙 포함 — 스크리닝 전 반드시 읽을 것. 상승 이유는 2026-11-24부터 시황 문구 없이 재료만 2~3문장 한 문단)
+  ├── daily-market-report/   # 일일 시황 스크리닝→Notion 기록→대시보드 갱신 전체 절차 (3-3 선물 포지션 분석 포함, 상승 이유 출처·인포스탁 소급 검증·추정 종목 규칙 포함 — 스크리닝 전 반드시 읽을 것. 상승 이유는 2026-11-24부터 시황 문구 없이 재료만 2~3문장 한 문단)
   ├── us-kr-sector-mapping/  # 미국 섹터 종목 ↔ 한국 연관 종목 매핑 조회·수정 → 대시보드 관심종목(해외) 탭 반영
   ├── catalyst-calendar/     # 캘린더 탭(data/catalysts.json): 1~3위 테마 일정·지난 이벤트 결과값(매일), 다음 달 매크로 일정(매달 말)
-  └── theme-thesis/          # 종목 분석(매일): 그날 1~3위 테마별 25거래일 등장 1~3위(최대 9종목) → data/theses/<종목>.md
+  ├── theme-thesis/          # 종목 분석(매일): 그날 1~3위 테마별 25거래일 등장 1~3위(최대 9종목) → data/theses/<종목>.md
+  └── futures-flow/          # 선물 포지션 분석(매일): 기준 문서 docs/선물_수급_정리.docx + 보완 방법(평단·z·쌍끌이·옵션 합성·롤오버) → data/futures_notes.json
 ```
 
 ## 6. 에이전트 오답 노트 (실제로 발생한 실수만 기록)
