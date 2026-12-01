@@ -444,6 +444,9 @@
   .inv-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   .inv-legend .hint { color: var(--text-muted); }
   .inv-chart { position: relative; }
+  /* 그래프 가로 스크롤(2026-12-01): 폭이 좁으면 그래프 최소 폭을 유지하고 옆으로 밀어서 본다 */
+  .inv-scroll, .mkt2-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .mkt-period { margin-bottom: 12px; }
   /* 선물 포지션 분석(2026-12-01): 최신일은 기간 선택 위, 고른 날짜는 날짜별 상세 아래 */
   .fp-box { border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: var(--surface); }
   .fp-box[hidden] { display: none; }
@@ -485,7 +488,8 @@
   .fp-warn { font-size: 11px; color: var(--text-secondary); line-height: 1.55; }
   .fp-stat .e { font-size: 10.5px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; font-family: "Noto Sans KR", sans-serif; }
   .fp-lines.pro { font-size: 11.5px; color: var(--text-muted); }
-  .inv-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .inv-chart svg { display: block; overflow: visible; }
+  .inv-chart .ax.fut, .mkt2 .tick text.fut { opacity: .45; }
   .inv-chart .ax { fill: var(--text-muted); font-size: 10px; font-family: "JetBrains Mono", monospace; }
   .inv-chart .grid { stroke: var(--border); stroke-dasharray: 2 3; }
   .inv-chart .zero { stroke: var(--text-muted); stroke-width: 1; }
@@ -978,7 +982,11 @@
       <h2>시황</h2>
       <span class="note">거래일(주말·공휴일 제외)만 표시 · 5·20·60·120일선 화살표 길이는 이격도에 비례(마우스를 올리면 수치)</span>
     </div>
-    <div class="month-nav" id="monthNav-market"></div>
+    <!-- 2026-12-01: 월 선택 → 통계·거래주체별 순매수와 같은 기간 선택(기간 줄 + 빠른 기간 버튼) -->
+    <div class="inv-period mkt-period">
+      <div class="inv-prow"><span>기간</span><select id="mktFrom" aria-label="시작일"></select><span>~</span><select id="mktTo" aria-label="종료일"></select><span class="inv-cnt" id="mktCnt"></span></div>
+      <div class="inv-prow"><div class="inv-seg" id="mktPreset" role="group" aria-label="빠른 기간"></div></div>
+    </div>
     <div class="table-scroll">
       <table class="mkt-table" id="dayTable-market">
         <colgroup><col class="c-date"><col><col><col class="c-ma"><col class="c-ma"><col class="c-ma"><col class="c-ma"><col><col><col class="c-ma"><col class="c-ma"><col class="c-ma"><col class="c-ma"></colgroup>
@@ -1002,10 +1010,11 @@
         <div class="inv-prow"><span>기간</span><select id="invFrom" aria-label="시작일"></select><span>~</span><select id="invTo" aria-label="종료일"></select><span class="inv-cnt" id="invCnt"></span></div>
         <div class="inv-prow">
           <div class="inv-seg" id="invPreset" role="group" aria-label="빠른 기간">
-            <button type="button" data-v="5" aria-pressed="false">최근 5일</button>
-            <button type="button" data-v="20" aria-pressed="false">최근 20일</button>
-            <button type="button" data-v="60" aria-pressed="false">최근 60일</button>
-            <button type="button" data-v="120" aria-pressed="false">최근 120일</button>
+            <button type="button" data-v="d5" aria-pressed="false">최근 5거래일</button>
+            <button type="button" data-v="d10" aria-pressed="false">최근 10거래일</button>
+            <button type="button" data-v="d20" aria-pressed="false">최근 20거래일</button>
+            <button type="button" data-v="d60" aria-pressed="false">최근 60거래일</button>
+            <button type="button" data-v="d120" aria-pressed="false">최근 120거래일</button>
             <button type="button" data-v="thism" aria-pressed="true">이번 달</button>
             <button type="button" data-v="lastm" aria-pressed="false">지난 달</button>
             <button type="button" data-v="all" aria-pressed="false">전체</button>
@@ -100260,15 +100269,85 @@
     (SNAPSHOT.marketHistory || []).forEach(function (h) { if (!seen[h.date]) out.push(h); });
     return out.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
   }
+  // ---- 기간 빠른 선택 + 그래프 칸 배치 (시황 표·거래주체별 순매수 공용, 2026-12-01) ----
+  // v: dN(최근 N거래일) / thism / lastm / all → [시작일, 끝일]
+  function presetRange(v, dates) {
+    var last = dates[dates.length - 1], m = last.slice(0, 7);
+    if (/^d\d+$/.test(v)) return [dates[Math.max(0, dates.length - parseInt(v.slice(1), 10))], last];
+    if (v === 'thism') return [dates.filter(function (d) { return d.slice(0, 7) === m; })[0], last];
+    if (v === 'lastm') {
+      var prev = dates.filter(function (d) { return d.slice(0, 7) < m; });
+      var pm = prev.length ? prev[prev.length - 1].slice(0, 7) : m;
+      var ds = dates.filter(function (d) { return d.slice(0, 7) === pm; });
+      return [ds[0], ds[ds.length - 1]];
+    }
+    return [dates[0], last];
+  }
+  // 한국 휴장일 = 캘린더(data/catalysts.json)의 한국 '휴장' 일정
+  var KR_HOL = null;
+  function krHolidays() {
+    if (KR_HOL) return KR_HOL;
+    KR_HOL = {};
+    ((SNAPSHOT.catalysts || {}).events || []).forEach(function (e) {
+      if (e.kind === 'market' && e.country === 'KR' && /휴장/.test(e.title || '')) KR_HOL[e.date] = true;
+    });
+    return KR_HOL;
+  }
+  // 그래프 칸: 이번 달 = 그 달 거래일 수만큼(아직 안 온 날은 빈칸, 날짜만 흐리게), 최근 5·10거래일 = 20칸 중 왼쪽부터, 그 밖은 데이터 수만큼.
+  // 반환 = 칸마다 날짜(데이터 없는 빈칸은 null). 데이터 날짜는 항상 왼쪽부터 차례대로 들어간다.
+  function chartSlots(mode, dates) {
+    if (!dates.length) return [];
+    var out = dates.slice();
+    if (mode === 'thism') {
+      var m = dates[0].slice(0, 7), last = dates[dates.length - 1], hol = krHolidays();
+      var y = +m.slice(0, 4), mo = +m.slice(5, 7), nd = new Date(y, mo, 0).getDate();
+      for (var d = 1; d <= nd; d++) {
+        var key = m + '-' + (d < 10 ? '0' : '') + d, wd = new Date(y, mo - 1, d).getDay();
+        if (key > last && wd !== 0 && wd !== 6 && !hol[key]) out.push(key);
+      }
+      return out;
+    }
+    var n = mode === 'd5' || mode === 'd10' ? 20 : dates.length;
+    while (out.length < n) out.push(null);
+    return out;
+  }
+  var MKT_PRESETS = [['d5', '최근 5거래일'], ['d10', '최근 10거래일'], ['d20', '최근 20거래일'], ['thism', '이번 달'], ['lastm', '지난 달'], ['all', '전체']];
+  var MKT_P = { mode: 'thism', from: null, to: null, bound: false };
+  function renderMktPeriod(dates) {
+    var fromSel = document.getElementById('mktFrom'), toSel = document.getElementById('mktTo'), seg = document.getElementById('mktPreset');
+    if (!MKT_P.bound) {
+      MKT_P.bound = true;
+      var opts = dates.map(function (d) { return '<option value="' + d + '">' + d + '</option>'; }).join('');
+      fromSel.innerHTML = opts; toSel.innerHTML = opts;
+      seg.innerHTML = MKT_PRESETS.map(function (p) { return '<button type="button" data-v="' + p[0] + '" aria-pressed="false">' + p[1] + '</button>'; }).join('');
+      seg.onclick = function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        var r = presetRange(b.dataset.v, dates);
+        MKT_P.mode = b.dataset.v; MKT_P.from = r[0]; MKT_P.to = r[1];
+        renderMarketTab();
+      };
+      fromSel.onchange = toSel.onchange = function () {
+        MKT_P.from = fromSel.value; MKT_P.to = toSel.value;
+        if (MKT_P.from > MKT_P.to) { var t = MKT_P.from; MKT_P.from = MKT_P.to; MKT_P.to = t; }
+        MKT_P.mode = 'day';
+        renderMarketTab();
+      };
+    }
+    fromSel.value = MKT_P.from; toSel.value = MKT_P.to;
+    seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === MKT_P.mode ? 'true' : 'false'); });
+  }
+
   function renderMarketTab() {
     var reports = marketRows();
-    var months = monthsFromReports(reports);
-    if (!months.length) return;
-    if (!MONTH_SEL.market || months.indexOf(MONTH_SEL.market) === -1) MONTH_SEL.market = months[months.length - 1];
-    renderMonthNav('market', months, renderMarketTab);
+    if (!reports.length) return;
+    var allDates = reports.map(function (r) { return r.date; });
+    if (!MKT_P.from) { var r0 = presetRange(MKT_P.mode, allDates); MKT_P.from = r0[0]; MKT_P.to = r0[1]; }
+    renderMktPeriod(allDates);
 
     // 비거래일(주말·공휴일)은 만들지 않고 실제 리포트가 있는 거래일만 오름차순 — 그래프 연속성 유지(2026-10-19 요청)
-    var rows = reports.filter(function (r) { return r.date.slice(0, 7) === MONTH_SEL.market; });
+    var rows = reports.filter(function (r) { return r.date >= MKT_P.from && r.date <= MKT_P.to; });
+    document.getElementById('mktCnt').textContent = rows.length + '거래일';
     if (!DAY_SEL.market || !rows.some(function (d) { return d.date === DAY_SEL.market; })) {
       DAY_SEL.market = rows.length ? rows[rows.length - 1].date : null;
     }
@@ -100299,7 +100378,7 @@
         pctCell(d.kospiChange) + barCell(d.kospiValue) + maCells(d.kospiMaD, d.date, 'kospi') +
         pctCell(d.kosdaqChange, 'g2') + barCell(d.kosdaqValue) + maCells(d.kosdaqMaD, d.date, 'kosdaq') +
         '</tr>';
-    }).join('') : '<tr><td colspan="13" style="color:var(--text-muted);padding:14px 8px;">이 달에는 기록이 없습니다.</td></tr>';
+    }).join('') : '<tr><td colspan="13" style="color:var(--text-muted);padding:14px 8px;">이 기간에는 기록이 없습니다.</td></tr>';
     function pick(date) {
       DAY_SEL.market = date;
       renderMarketTab();
@@ -100322,13 +100401,15 @@
       '<span><i class="mkt-al" style="background:var(--ma-al-dn)"></i><i class="mkt-al" style="background:var(--ma-al-dn-full)"></i>역배열(진하게 = 완전 역배열)</span>' +
       '<span>바탕색: 5일선 칸~20일선 칸 왼쪽 절반 = 5·20일선 관계, 20일선 칸 오른쪽 절반~60일선 칸 왼쪽 절반 = 20·60일선 관계, 60일선 칸 오른쪽 절반~120일선 칸 = 60·120일선 관계</span>' +
       '<span>5일선 칸 = 5·20일선 교차 · 20일선 칸 = 20·60일선 교차 · 60일선 칸 = 60·120일선 교차</span>';
-    marketComboChart(document.getElementById('marketComboChart'), rows);
+    marketComboChart(document.getElementById('marketComboChart'), rows, chartSlots(MKT_P.mode, rows.map(function (d) { return d.date; })));
   }
 
   // 위아래 2단 차트(A2안): 위=등락률 묶음 막대, 아래=거래대금 꺾은선. 같은 날짜 축, 수치 라벨 표시.
   // 탭이 숨겨진 상태(폭 0)면 그리지 않고, ResizeObserver가 보이게 되는 순간(폭이 생길 때) 다시 그린다.
-  function marketComboChart(container, rows) {
-    marketComboChart._rows = rows;
+  // slots(2026-12-01) = chartSlots() 결과: 칸마다 날짜(빈칸 null). 칸 폭이 36px보다 좁아지면 그래프 폭을 늘리고 가로 스크롤.
+  function marketComboChart(container, rows, slots) {
+    slots = slots || rows.map(function (r) { return r.date; });
+    marketComboChart._rows = rows; marketComboChart._slots = slots;
     if (!marketComboChart._observed) {
       marketComboChart._observed = true;
       var timer = null;
@@ -100336,25 +100417,28 @@
         clearTimeout(timer);
         timer = setTimeout(function () {
           if (marketComboChart._rows && container.clientWidth && container.clientWidth !== marketComboChart._w) {
-            marketComboChart(container, marketComboChart._rows);
+            marketComboChart(container, marketComboChart._rows, marketComboChart._slots);
           }
         }, 120);
       };
       if (window.ResizeObserver) new ResizeObserver(redraw).observe(container);
       else window.addEventListener('resize', redraw);
     }
-    var W = container.clientWidth;
-    if (!W) return;
-    marketComboChart._w = W;
+    var CW = container.clientWidth;
+    if (!CW) return;
+    marketComboChart._w = CW;
     container.innerHTML = '';
-    if (!rows.length) { container.innerHTML = '<p class="mkt2-empty">이 달에는 데이터가 없습니다.</p>'; return; }
+    if (!rows.length) { container.innerHTML = '<p class="mkt2-empty">이 기간에는 데이터가 없습니다.</p>'; return; }
 
     d3.select(container).append('div').attr('class', 'mkt2-legend')
-      .html('<span><i class="k"></i>코스피</span><span><i class="q"></i>코스닥</span><span>위: 등락률(%) 막대 · 아래: 거래대금(조) 선</span><span><i class="avg"></i>거래대금 월평균</span>');
+      .html('<span><i class="k"></i>코스피</span><span><i class="q"></i>코스닥</span><span>위: 등락률(%) 막대 · 아래: 거래대금(조) 선</span><span><i class="avg"></i>거래대금 기간 평균</span>');
 
     var H = 420, m = { t: 22, r: 62, b: 26, l: 46 }, gap = 40, h1 = 196;
-    var dates = rows.map(function (r) { return r.date; });
-    var x = d3.scaleBand().domain(dates).range([m.l, W - m.r]).paddingInner(0.22).paddingOuter(0.12);
+    var MIN_SLOT = 36, W = Math.max(CW, m.l + m.r + slots.length * MIN_SLOT);
+    var lastDate = rows[rows.length - 1].date;
+    var keys = slots.map(function (s, i) { return s || '_' + i; });
+    var dates = keys.filter(function (k) { return k.charAt(0) !== '_'; });
+    var x = d3.scaleBand().domain(keys).range([m.l, W - m.r]).paddingInner(0.22).paddingOuter(0.12);
     var x1 = d3.scaleBand().domain(['k', 'q']).range([0, x.bandwidth()]).padding(0.08);
     var cx = function (d) { return x(d.date) + x.bandwidth() / 2; };
 
@@ -100367,7 +100451,8 @@
     var vmax = d3.max(rows, function (d) { return Math.max(d.kospiValue, d.kosdaqValue); });
     var y2 = d3.scaleLinear().domain([0, vmax * 1.18]).nice().range([bot2, top2]);
 
-    var svg = d3.select(container).append('svg').attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H)
+    var scroller = d3.select(container).append('div').attr('class', 'mkt2-scroll');
+    var svg = scroller.append('svg').attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H)
       .attr('role', 'img').attr('aria-label', '코스피·코스닥 등락률과 거래대금 차트');
 
     // 선택된 날짜 강조 띠
@@ -100391,7 +100476,8 @@
     svg.append('g').attr('class', 'ax').attr('transform', 'translate(0,' + bot2 + ')')
       .call(d3.axisBottom(x).tickSizeOuter(0)
         .tickValues(dates.filter(function (d, i) { return i % tickEvery === 0; }))
-        .tickFormat(function (d) { return d.slice(5); }));
+        .tickFormat(function (d) { return d.slice(5); }))
+      .call(function (g) { g.selectAll('.tick text').classed('fut', function (d) { return d > lastDate; }); });
     svg.append('line').attr('class', 'zero').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
     svg.append('text').attr('class', 'ptitle').attr('x', m.l).attr('y', m.t - 8).text('등락률(%)');
     svg.append('text').attr('class', 'ptitle').attr('x', m.l).attr('y', top2 - 10).text('거래대금(조)');
@@ -100428,7 +100514,7 @@
         .text(function (d) { return d[s[0]].toFixed(vdec); });
     });
 
-    // 거래대금 월평균선(그 달 거래일 평균, 지수별 점선) + 오른쪽 끝 라벨
+    // 거래대금 기간 평균선(선택 기간 거래일 평균, 지수별 점선) + 오른쪽 끝 라벨
     var avgs = [['kospiValue', 'k', '코스피'], ['kosdaqValue', 'q', '코스닥']].map(function (s) {
       return { key: s[1], name: s[2], v: d3.mean(rows, function (d) { return d[s[0]]; }) };
     });
@@ -100442,7 +100528,7 @@
     avgs.forEach(function (a, i) {
       var ly = ya[i] + (ya[i] <= ya[1 - i] ? -push : push);
       var tx = avgG.append('text').attr('class', 'avg-t ' + a.key).attr('x', W - m.r + 6).attr('y', ly - 2);
-      tx.append('tspan').attr('x', W - m.r + 6).text('월평균');
+      tx.append('tspan').attr('x', W - m.r + 6).text('평균');
       tx.append('tspan').attr('x', W - m.r + 6).attr('dy', '1.15em').text(a.v.toFixed(2) + '조');
     });
 
@@ -100456,10 +100542,14 @@
         showTip(ev, '<b>' + d.date + '</b><br>' +
           '코스피 <span class="m">' + (d.kospiChange >= 0 ? '+' : '') + d.kospiChange.toFixed(2) + '%</span> · <span class="m">' + d.kospiValue + '조</span><br>' +
           '코스닥 <span class="m">' + (d.kosdaqChange >= 0 ? '+' : '') + d.kosdaqChange.toFixed(2) + '%</span> · <span class="m">' + d.kosdaqValue + '조</span><br>' +
-          '<span style="opacity:.75">월평균 거래대금 코스피 ' + avgs[0].v.toFixed(2) + '조 · 코스닥 ' + avgs[1].v.toFixed(2) + '조</span>');
+          '<span style="opacity:.75">기간 평균 거래대금 코스피 ' + avgs[0].v.toFixed(2) + '조 · 코스닥 ' + avgs[1].v.toFixed(2) + '조</span>');
       })
       .on('mouseleave', function () { cross.attr('opacity', 0); hideTip(); })
       .on('click', function (ev, d) { hideTip(); DAY_SEL.market = d.date; renderMarketTab(); });
+    // 가로 스크롤이 생기면 선택한 날짜가 보이게 맞춘다
+    var sc = scroller.node();
+    if (selRow && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = Math.max(0, cx(selRow) - sc.clientWidth / 2);
+    sc.onscroll = function () { cross.attr('opacity', 0); hideTip(); };
   }
 
   // ---- 시황 탭: 거래주체별 순매수 (2026-11-09 추가) ----
@@ -100475,7 +100565,7 @@
     var MKN = {}; MK.forEach(function (m) { MKN[m.k] = m; });
     var PCOL = ['var(--p-ind)', 'var(--p-for)', 'var(--p-ins)'];
     var SVGNS = 'http://www.w3.org/2000/svg';
-    var st = { from: null, to: null, sel: null, mkt: 'kospi' };
+    var st = { from: null, to: null, sel: null, mkt: 'kospi', mode: 'thism' };
     var fromSel = document.getElementById('invFrom'), toSel = document.getElementById('invTo');
     var presetG = document.getElementById('invPreset'), mktG = document.getElementById('invMkt');
     var table = document.getElementById('invTable'), host = document.getElementById('invChart'), tip = document.getElementById('invTip');
@@ -100510,17 +100600,7 @@
     }
     function press(g, b) { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
     function period() { return DATES.filter(function (d) { return d >= st.from && d <= st.to; }); }
-    function applyPreset(v) {
-      var last = DATES[DATES.length - 1], m = last.slice(0, 7);
-      if (v === '5' || v === '20' || v === '60' || v === '120') { st.from = DATES[Math.max(0, DATES.length - +v)]; st.to = last; }
-      else if (v === 'thism') { st.from = DATES.filter(function (d) { return d.slice(0, 7) === m; })[0]; st.to = last; }
-      else if (v === 'lastm') {
-        var prev = DATES.filter(function (d) { return d.slice(0, 7) < m; });
-        var pm = prev.length ? prev[prev.length - 1].slice(0, 7) : m;
-        var ds = DATES.filter(function (d) { return d.slice(0, 7) === pm; });
-        st.from = ds[0]; st.to = ds[ds.length - 1];
-      } else { st.from = DATES[0]; st.to = last; }
-    }
+    function applyPreset(v) { var r = presetRange(v, DATES); st.mode = v; st.from = r[0]; st.to = r[1]; }
     function heat(v, max) {
       if (!v) return '';
       var a = Math.round(Math.min(1, Math.abs(v) / max) * 42 + 6);
@@ -100653,15 +100733,22 @@
       day.className = 'fp-box'; day.innerHTML = fpHtml(d, false);
     }
 
-    function drawChart(ds) {
+    // 그래프 칸(2026-12-01): chartSlots() — 이번 달 = 그 달 거래일 수, 최근 5·10거래일 = 20칸, 데이터는 왼쪽부터.
+    // 폭은 실제 픽셀(글자 크기 고정). 좁은 화면에서는 최소 680px를 유지하고 .inv-scroll 안에서 가로 스크롤.
+    var scrollBox = document.createElement('div');
+    scrollBox.className = 'inv-scroll';
+    host.insertBefore(scrollBox, tip);
+    scrollBox.addEventListener('scroll', function () { tip.hidden = true; });
+    var chartW = 0;
+    function drawChart(dsAll) {
       var mkt = st.mkt;
-      ds = ds.filter(function (d) { return DAYS[d][mkt]; }); // 선물·옵션 값이 없는 날은 빼고 누적
-      var old0 = host.querySelector('svg'); if (old0) host.removeChild(old0);
-      var empty = host.querySelector('.inv-empty'); if (empty) host.removeChild(empty);
+      var slots = chartSlots(st.mode, dsAll);
+      var ds = dsAll.filter(function (d) { return DAYS[d][mkt]; }); // 선물·옵션 값이 없는 날은 빼고 누적
+      scrollBox.innerHTML = '';
+      tip.hidden = true;
       if (!ds.length) {
-        tip.hidden = true;
         document.getElementById('invRange').textContent = '';
-        host.insertAdjacentHTML('afterbegin', '<p class="inv-empty">이 기간에는 ' + MKN[mkt].n + ' 데이터가 없습니다.</p>');
+        scrollBox.innerHTML = '<p class="inv-empty">이 기간에는 ' + MKN[mkt].n + ' 데이터가 없습니다.</p>';
         return;
       }
       document.getElementById('invRange').textContent = md(ds[0]) + ' ~ ' + md(ds[ds.length - 1]) + ' · ' + MKN[mkt].u;
@@ -100670,19 +100757,23 @@
       var all = cum[0].concat(cum[1], cum[2], [0]);
       var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.08 || 1;
       lo -= pad; hi += pad;
-      var W = 900, H = 240, L = 58, R = 118, T = 12, B = 26;
-      var x = function (i) { return ds.length === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (ds.length - 1); };
+      chartW = host.clientWidth;
+      var W = Math.max(chartW || 0, 680), H = 240, L = 58, R = 118, T = 12, B = 26;
+      var n = slots.length, step = (W - L - R) / n;
+      var sx = function (s) { return L + (s + 0.5) * step; };       // 칸 번호 → x
+      var pos = ds.map(function (d) { return slots.indexOf(d); });  // 데이터 순번 → 칸 번호
+      var x = function (k) { return sx(pos[k]); };
       var y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
-      var old = host.querySelector('svg'); if (old) host.removeChild(old);
-      tip.hidden = true;
-      var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '기간 누적 순매수 선 그래프' });
-      host.insertBefore(svg, tip);
+      var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '기간 누적 순매수 선 그래프' });
+      scrollBox.appendChild(svg);
       ticks(lo, hi, 5).forEach(function (t) {
         svgEl('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), class: t === 0 ? 'zero' : 'grid' }, svg);
         svgEl('text', { x: L - 6, y: y(t) + 3, 'text-anchor': 'end', class: 'ax' }, svg).textContent = t.toLocaleString('ko-KR');
       });
-      var every = Math.ceil(ds.length / 10);
-      ds.forEach(function (d, i) { if (i % every === 0 || i === ds.length - 1) svgEl('text', { x: x(i), y: H - 8, 'text-anchor': 'middle', class: 'ax' }, svg).textContent = md(d); });
+      var every = Math.max(1, Math.ceil(52 / step)), lastD = ds[ds.length - 1], lastPos = pos[pos.length - 1];
+      slots.forEach(function (d, s) {
+        if (d && (s % every === 0 || s === lastPos)) svgEl('text', { x: sx(s), y: H - 8, 'text-anchor': 'middle', class: 'ax' + (d > lastD ? ' fut' : '') }, svg).textContent = md(d);
+      });
       var vline = svgEl('line', { y1: T, y2: H - B, class: 'vline', visibility: 'hidden' }, svg);
       var pts = [[], [], []], i, j;
       for (i = 0; i < 3; i++) {
@@ -100702,7 +100793,7 @@
           return '<div class="tr"><span><i style="background:' + PCOL[q] + '"></i>' + NAMES[q] + '</span><span class="num ' + cls(cum[q][j]) + '">' + fmt(cum[q][j]) + ' <span class="day">(당일 ' + fmt(n[q]) + ')</span></span></div>';
         }).join('');
         tip.hidden = false;
-        var sc = svg.getBoundingClientRect().width / W, px = x(j) * sc, tw = tip.offsetWidth;
+        var sc = svg.getBoundingClientRect().width / W, px = x(j) * sc - scrollBox.scrollLeft, tw = tip.offsetWidth;
         var left = px + 12; if (left + tw > host.clientWidth) left = px - tw - 12; if (left < 0) left = 0;
         var top = Math.min(y(cum[0][j]), y(cum[1][j]), y(cum[2][j])) * sc - 10;
         tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
@@ -100711,7 +100802,7 @@
         tip.hidden = true; vline.setAttribute('visibility', 'hidden');
         pts.forEach(function (arr) { arr.forEach(function (c) { c.setAttribute('r', 3.6); c.classList.remove('hot'); }); });
       }
-      var half = ds.length > 1 ? (x(1) - x(0)) / 2 : 40;
+      var half = step / 2;
       ds.forEach(function (d, jx) {
         var r = svgEl('rect', { x: x(jx) - half, y: T, width: half * 2, height: H - T - B, class: 'hit' }, svg);
         r.addEventListener('mouseenter', function () { show(jx); });
@@ -100733,11 +100824,13 @@
     var opts = DATES.map(function (d) { return '<option value="' + d + '">' + d + '</option>'; }).join('');
     fromSel.innerHTML = opts; toSel.innerHTML = opts;
     presetG.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; press(presetG, b); applyPreset(b.dataset.v); render(); });
-    [fromSel, toSel].forEach(function (s) { s.addEventListener('change', function () { st.from = fromSel.value; st.to = toSel.value; press(presetG, null); render(); }); });
+    [fromSel, toSel].forEach(function (s) { s.addEventListener('change', function () { st.from = fromSel.value; st.to = toSel.value; st.mode = 'day'; press(presetG, null); render(); }); });
     table.addEventListener('click', function (e) { var r = e.target.closest('tr.inv-pick'); if (r) pick(r.dataset.d); });
     table.addEventListener('keydown', function (e) { var r = e.target.closest('tr.inv-pick'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(r.dataset.d); } });
     mktG.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; press(mktG, b); st.mkt = b.dataset.v; drawChart(period()); });
     window.addEventListener('resize', function () { tip.hidden = true; });
+    // 탭이 숨겨져 폭 0으로 그려졌거나 화면 폭이 바뀌면 실제 폭으로 다시 그린다(2026-12-01 픽셀 폭 그래프)
+    if (window.ResizeObserver) new ResizeObserver(function () { if (host.clientWidth && host.clientWidth !== chartW) drawChart(period()); }).observe(host);
     // 시황 탭이 처음엔 숨겨져 있어 thead 높이가 0 → 탭이 보일 때 합계 행 고정 위치를 다시 잰다
     if (window.ResizeObserver) new ResizeObserver(function () { if (table.tHead && table.tHead.offsetHeight) table.style.setProperty('--inv-thead-h', table.tHead.offsetHeight + 'px'); }).observe(table);
     applyPreset('thism'); render();
