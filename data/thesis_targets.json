@@ -23195,6 +23195,98 @@
      ]
     }
    ]
+  },
+  "2026-12-02": {
+   "from": "2026-10-29",
+   "to": "2026-12-02",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "MLCC(적층세라믹콘덴서)",
+     "stocksToday": 1,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성전기",
+       "count": 6,
+       "sumValue": 93383,
+       "avgChange": 5.5,
+       "todayChange": 2.87,
+       "todayValue": 19271
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "전선/전력설비",
+     "stocksToday": 9,
+     "top": [
+      {
+       "rank": 1,
+       "name": "LS ELECTRIC",
+       "count": 1,
+       "sumValue": 3319,
+       "avgChange": 6.09,
+       "todayChange": 6.09,
+       "todayValue": 3319
+      },
+      {
+       "rank": 2,
+       "name": "대원전선",
+       "count": 1,
+       "sumValue": 3259,
+       "avgChange": 27.59,
+       "todayChange": 27.59,
+       "todayValue": 3259
+      },
+      {
+       "rank": 3,
+       "name": "효성중공업",
+       "count": 1,
+       "sumValue": 2786,
+       "avgChange": 4.89,
+       "todayChange": 4.89,
+       "todayValue": 2786
+      }
+     ],
+     "tiedOut": [
+      "가온전선",
+      "산일전기",
+      "LS",
+      "일진전기",
+      "비츠로테크",
+      "계양전기"
+     ]
+    },
+    {
+     "rank": 3,
+     "theme": "고체산화물 연료전지(SOFC)/수소에너지",
+     "stocksToday": 2,
+     "top": [
+      {
+       "rank": 1,
+       "name": "티앤이코리아",
+       "count": 2,
+       "sumValue": 1701,
+       "avgChange": 13.29,
+       "todayChange": 15.94,
+       "todayValue": 617
+      },
+      {
+       "rank": 2,
+       "name": "비나텍",
+       "count": 1,
+       "sumValue": 2721,
+       "avgChange": 2.03,
+       "todayChange": 2.03,
+       "todayValue": 2721
+      }
+     ],
+     "tiedOut": []
+    }
+   ]
   }
  }
 }
