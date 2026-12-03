@@ -1,6 +1,6 @@
 {
   "_note": "캘린더 탭 이벤트 원본. 형식·갱신 규칙은 skills/catalyst-calendar/SKILL.md. date/time은 현지 날짜·시각(tz: ET=미국 동부, KST, CET, JST, PT). 한국 시간(kst)은 build_dashboard.py가 계산해 넣으므로 여기 적지 않는다. metrics[].actual은 발표 전 null, 발표 후 값을 채운다. stars(1~3)는 시장 가격 영향 순 중요도(Claude 1차 판단). 사용자가 바꾼 등급은 starRules[series]에 저장하고 같은 series의 이후 이벤트에도 적용한다.",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "macroMonths": [
     "2026-11",
     "2026-12"
@@ -656,6 +656,42 @@
       },
       "addedOn": "2026-11-24",
       "addedFrom": "2026-11-23 스크리닝 1위 로봇 · 2026-11-24 스크리닝 2위 로봇(삼성전자 CES 2027 휴머노이드 첫 공개 보도, 삼성 공식 확정 전) · 2026-11-30 스크리닝 2위 로봇(삼성 CES 2027 휴머노이드 공개 확정 보도)",
+      "result": null
+    },
+    {
+      "id": "2026-12-03-us-baaja-signing",
+      "date": "2026-12-03",
+      "time": null,
+      "tz": "ET",
+      "kind": "theme",
+      "country": "US",
+      "stars": 2,
+      "series": "us-baaja",
+      "confirmed": false,
+      "title": "미국 에너지 인프라 인허가 간소화 법안(BAAJA) 대통령 서명 예정",
+      "frames": [
+        "전선/전력설비"
+      ],
+      "stocks": [
+        "효성중공업",
+        "LS ELECTRIC",
+        "HD현대일렉트릭",
+        "산일전기",
+        "일진전기",
+        "성호전자",
+        "대한전선",
+        "대원전선",
+        "가온전선",
+        "LS",
+        "KBI메탈"
+      ],
+      "note": "12/02 하원 통과로 전선·전력기기주가 급등했고, 12/03 2위 전선/전력설비 재료로 트럼프 대통령이 12/03(현지) 서명할 예정이라는 로이터 인용 보도가 나왔다. 공식 일정 공지는 확인하지 못했다.",
+      "source": {
+        "label": "이투데이(로이터 인용)",
+        "url": "https://www.etoday.co.kr/news/view/2656112"
+      },
+      "addedOn": "2026-12-03",
+      "addedFrom": "2026-12-03 스크리닝 2위 전선/전력설비",
       "result": null
     }
   ]

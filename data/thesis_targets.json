@@ -938,6 +938,10 @@
    "ticker": "226950",
    "market": "KOSDAQ GLOBAL"
   },
+  "옵토닉스": {
+   "ticker": "493260",
+   "market": "KOSDAQ"
+  },
   "와이씨": {
    "ticker": "232140",
    "market": "KOSDAQ"
@@ -1252,6 +1256,10 @@
   },
   "하나마이크론": {
    "ticker": "067310",
+   "market": "KOSDAQ"
+  },
+  "하나에어로": {
+   "ticker": "271160",
    "market": "KOSDAQ"
   },
   "하이브": {
@@ -23282,6 +23290,96 @@
        "avgChange": 2.03,
        "todayChange": 2.03,
        "todayValue": 2721
+      }
+     ],
+     "tiedOut": []
+    }
+   ]
+  },
+  "2026-12-03": {
+   "from": "2026-10-30",
+   "to": "2026-12-03",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "반도체 관련주",
+     "stocksToday": 2,
+     "top": [
+      {
+       "rank": 1,
+       "name": "SK하이닉스",
+       "count": 9,
+       "sumValue": 589212,
+       "avgChange": 5.65,
+       "todayChange": 3.18,
+       "todayValue": 72349
+      },
+      {
+       "rank": 2,
+       "name": "제주반도체",
+       "count": 5,
+       "sumValue": 2842,
+       "avgChange": 8.24,
+       "todayChange": 4.29,
+       "todayValue": 521
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "전선/전력설비",
+     "stocksToday": 11,
+     "top": [
+      {
+       "rank": 1,
+       "name": "LS ELECTRIC",
+       "count": 2,
+       "sumValue": 8265,
+       "avgChange": 10.13,
+       "todayChange": 14.17,
+       "todayValue": 4946
+      },
+      {
+       "rank": 2,
+       "name": "효성중공업",
+       "count": 2,
+       "sumValue": 7760,
+       "avgChange": 9.96,
+       "todayChange": 15.03,
+       "todayValue": 4974
+      },
+      {
+       "rank": 3,
+       "name": "대원전선",
+       "count": 2,
+       "sumValue": 6941,
+       "avgChange": 16.93,
+       "todayChange": 6.26,
+       "todayValue": 3682
+      }
+     ],
+     "tiedOut": [
+      "가온전선",
+      "산일전기",
+      "LS",
+      "일진전기"
+     ]
+    },
+    {
+     "rank": 3,
+     "theme": "MLCC(적층세라믹콘덴서)",
+     "stocksToday": 1,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성전기",
+       "count": 7,
+       "sumValue": 115041,
+       "avgChange": 5.78,
+       "todayChange": 7.44,
+       "todayValue": 21658
       }
      ],
      "tiedOut": []
