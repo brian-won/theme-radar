@@ -24,7 +24,7 @@
   data/catalysts.json              # (선택) 캘린더 탭 이벤트(테마 일정·매크로·실적) — skills/catalyst-calendar/SKILL.md 규칙으로 직접 갱신 → SNAPSHOT.catalysts(해외 일정은 한국 시간 kst를 계산해 붙임)
 
 출력:
-  dashboard/index.html  # 완전한 standalone 웹페이지 (데이터 내장, 서버/네트워크 불필요, 로컬 미리보기용)
+  dashboard/index.html  # 완전한 standalone 웹페이지 (데이터 내장, 서버/네트워크 불필요, 로컬 미리보기용 — git 제외, 2026-12-03)
   docs/index.html       # 위와 동일 — GitHub Pages가 이 폴더를 서빙(웹/폰 공유 URL)
   (분석 탭 시세 조각 docs/bt/*.js 는 이 스크립트가 만들거나 복사하지 않는다. 화면이 실행 때 'bt/' → 없으면 '../docs/bt/' 순서로 읽으므로
    dashboard/index.html 로컬 미리보기도 docs/bt 를 그대로 쓴다. dashboard/bt 의 조각 복사본은 .gitignore 대상)

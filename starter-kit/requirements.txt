@@ -1,0 +1,7 @@
+# 테마 레이더 — 파이썬 패키지 (python -m pip install -r requirements.txt)
+# 원 제작자 환경에서 확인한 버전: Python 3.12.10, pykrx 1.2.8, pandas 2.3.3, numpy 2.5.2, requests 2.34.2
+pykrx>=1.2.8        # KRX 시세·수급. 1.2.8부터 KRX 로그인(환경변수 KRX_ID/KRX_PW) 필요
+pandas>=2.2
+numpy>=2.0
+requests>=2.31      # 한국투자증권(KIS) Open API 호출
+tzdata              # Windows에서 zoneinfo(서머타임 계산)에 필요. macOS/Linux는 있어도 무해

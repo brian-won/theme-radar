@@ -21645,6 +21645,43 @@
     },
     {
      "rank": 2,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 6,
+     "top": [
+      {
+       "rank": 1,
+       "name": "대덕전자",
+       "count": 6,
+       "sumValue": 9770,
+       "avgChange": 6.08,
+       "todayChange": 5.19,
+       "todayValue": 1228
+      },
+      {
+       "rank": 2,
+       "name": "코리아써키트",
+       "count": 6,
+       "sumValue": 8978,
+       "avgChange": 8.75,
+       "todayChange": 8.23,
+       "todayValue": 980
+      },
+      {
+       "rank": 3,
+       "name": "심텍",
+       "count": 5,
+       "sumValue": 10072,
+       "avgChange": 7.27,
+       "todayChange": 5.81,
+       "todayValue": 2019
+      }
+     ],
+     "tiedOut": [
+      "이수페타시스"
+     ]
+    },
+    {
+     "rank": 3,
      "theme": "항공/저가항공사(LCC)",
      "stocksToday": 5,
      "top": [
@@ -21677,46 +21714,6 @@
       }
      ],
      "tiedOut": []
-    },
-    {
-     "rank": 3,
-     "theme": "2차전지/전력저장장치(ESS)",
-     "stocksToday": 8,
-     "top": [
-      {
-       "rank": 1,
-       "name": "LG에너지솔루션",
-       "count": 6,
-       "sumValue": 18892,
-       "avgChange": 4.35,
-       "todayChange": 3.14,
-       "todayValue": 1409
-      },
-      {
-       "rank": 2,
-       "name": "엘앤에프",
-       "count": 6,
-       "sumValue": 5279,
-       "avgChange": 7.84,
-       "todayChange": 8.7,
-       "todayValue": 571
-      },
-      {
-       "rank": 3,
-       "name": "삼성SDI",
-       "count": 5,
-       "sumValue": 39358,
-       "avgChange": 9.34,
-       "todayChange": 8.19,
-       "todayValue": 6327
-      }
-     ],
-     "tiedOut": [
-      "포스코퓨처엠",
-      "에코프로",
-      "LG화학",
-      "에코프로비엠"
-     ]
     }
    ]
   },
@@ -21763,32 +21760,32 @@
     {
      "rank": 2,
      "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
-     "stocksToday": 7,
+     "stocksToday": 8,
      "top": [
       {
        "rank": 1,
        "name": "코리아써키트",
-       "count": 5,
-       "sumValue": 10253,
-       "avgChange": 13.14,
+       "count": 6,
+       "sumValue": 11233,
+       "avgChange": 12.32,
        "todayChange": 29.07,
        "todayValue": 2823
       },
       {
        "rank": 2,
        "name": "대덕전자",
-       "count": 5,
-       "sumValue": 8693,
-       "avgChange": 8.07,
+       "count": 6,
+       "sumValue": 9921,
+       "avgChange": 7.59,
        "todayChange": 15.88,
        "todayValue": 1890
       },
       {
        "rank": 3,
        "name": "심텍",
-       "count": 4,
-       "sumValue": 9327,
-       "avgChange": 10.55,
+       "count": 5,
+       "sumValue": 11346,
+       "avgChange": 9.6,
        "todayChange": 16.32,
        "todayValue": 2988
       }
@@ -21847,9 +21844,9 @@
       {
        "rank": 1,
        "name": "이수페타시스",
-       "count": 5,
-       "sumValue": 8147,
-       "avgChange": 9.09,
+       "count": 6,
+       "sumValue": 8761,
+       "avgChange": 8.92,
        "todayChange": 3.05,
        "todayValue": 2877
       },
@@ -21971,18 +21968,18 @@
       {
        "rank": 1,
        "name": "코리아써키트",
-       "count": 6,
-       "sumValue": 13701,
-       "avgChange": 11.48,
+       "count": 7,
+       "sumValue": 14681,
+       "avgChange": 11.01,
        "todayChange": 3.16,
        "todayValue": 3448
       },
       {
        "rank": 2,
        "name": "이수페타시스",
-       "count": 5,
-       "sumValue": 8902,
-       "avgChange": 10.16,
+       "count": 6,
+       "sumValue": 9516,
+       "avgChange": 9.81,
        "todayChange": 8.2,
        "todayValue": 2852
       },
@@ -22189,9 +22186,9 @@
       {
        "rank": 1,
        "name": "이수페타시스",
-       "count": 6,
-       "sumValue": 10087,
-       "avgChange": 8.94,
+       "count": 7,
+       "sumValue": 10701,
+       "avgChange": 8.81,
        "todayChange": 2.82,
        "todayValue": 1185
       },
@@ -22257,9 +22254,9 @@
       {
        "rank": 1,
        "name": "코리아써키트",
-       "count": 7,
-       "sumValue": 16413,
-       "avgChange": 10.58,
+       "count": 8,
+       "sumValue": 17393,
+       "avgChange": 10.29,
        "todayChange": 5.23,
        "todayValue": 2712
       },
@@ -22275,9 +22272,9 @@
       {
        "rank": 3,
        "name": "삼성전기",
-       "count": 3,
-       "sumValue": 51422,
-       "avgChange": 9.3,
+       "count": 5,
+       "sumValue": 73842,
+       "avgChange": 7.56,
        "todayChange": 8.75,
        "todayValue": 15231
       }
@@ -22363,18 +22360,18 @@
       {
        "rank": 1,
        "name": "코리아써키트",
-       "count": 8,
-       "sumValue": 18515,
-       "avgChange": 10.3,
+       "count": 9,
+       "sumValue": 19495,
+       "avgChange": 10.07,
        "todayChange": 8.31,
        "todayValue": 2102
       },
       {
        "rank": 2,
        "name": "이수페타시스",
-       "count": 7,
-       "sumValue": 11320,
-       "avgChange": 8.39,
+       "count": 8,
+       "sumValue": 11934,
+       "avgChange": 8.35,
        "todayChange": 5.13,
        "todayValue": 1233
       },
@@ -22551,18 +22548,18 @@
       {
        "rank": 1,
        "name": "이수페타시스",
-       "count": 8,
-       "sumValue": 13094,
-       "avgChange": 7.9,
+       "count": 9,
+       "sumValue": 13708,
+       "avgChange": 7.92,
        "todayChange": 4.45,
        "todayValue": 1774
       },
       {
        "rank": 2,
        "name": "심텍",
-       "count": 6,
-       "sumValue": 13690,
-       "avgChange": 8.65,
+       "count": 7,
+       "sumValue": 15709,
+       "avgChange": 8.24,
        "todayChange": 5.42,
        "todayValue": 2627
       },
@@ -22687,17 +22684,35 @@
     },
     {
      "rank": 3,
-     "theme": "MLCC(적층세라믹콘덴서)",
-     "stocksToday": 1,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 3,
      "top": [
       {
        "rank": 1,
        "name": "삼성전기",
-       "count": 1,
-       "sumValue": 16349,
-       "avgChange": 5.4,
+       "count": 7,
+       "sumValue": 103333,
+       "avgChange": 7.48,
        "todayChange": 5.4,
        "todayValue": 16349
+      },
+      {
+       "rank": 2,
+       "name": "두산",
+       "count": 5,
+       "sumValue": 7664,
+       "avgChange": 7.16,
+       "todayChange": 8.5,
+       "todayValue": 2115
+      },
+      {
+       "rank": 3,
+       "name": "LG이노텍",
+       "count": 4,
+       "sumValue": 2536,
+       "avgChange": 5.95,
+       "todayChange": 5.85,
+       "todayValue": 815
       }
      ],
      "tiedOut": []
@@ -22837,17 +22852,26 @@
    "themes": [
     {
      "rank": 1,
-     "theme": "MLCC(적층세라믹콘덴서)",
-     "stocksToday": 1,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 2,
      "top": [
       {
        "rank": 1,
        "name": "삼성전기",
-       "count": 2,
-       "sumValue": 28534,
-       "avgChange": 4.69,
+       "count": 8,
+       "sumValue": 115518,
+       "avgChange": 7.04,
        "todayChange": 3.97,
        "todayValue": 12185
+      },
+      {
+       "rank": 2,
+       "name": "티엘비",
+       "count": 8,
+       "sumValue": 7978,
+       "avgChange": 10.36,
+       "todayChange": 4.06,
+       "todayValue": 654
       }
      ],
      "tiedOut": []
@@ -22988,17 +23012,35 @@
     },
     {
      "rank": 3,
-     "theme": "MLCC(적층세라믹콘덴서)",
-     "stocksToday": 1,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 6,
      "top": [
       {
        "rank": 1,
+       "name": "이수페타시스",
+       "count": 10,
+       "sumValue": 14254,
+       "avgChange": 7.66,
+       "todayChange": 5.39,
+       "todayValue": 546
+      },
+      {
+       "rank": 2,
        "name": "삼성전기",
-       "count": 3,
-       "sumValue": 35855,
-       "avgChange": 4.7,
+       "count": 9,
+       "sumValue": 122839,
+       "avgChange": 6.78,
        "todayChange": 4.72,
        "todayValue": 7321
+      },
+      {
+       "rank": 3,
+       "name": "심텍",
+       "count": 8,
+       "sumValue": 17081,
+       "avgChange": 7.74,
+       "todayChange": 4.19,
+       "todayValue": 1372
       }
      ],
      "tiedOut": []
@@ -23047,6 +23089,44 @@
     },
     {
      "rank": 2,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 8,
+     "top": [
+      {
+       "rank": 1,
+       "name": "이수페타시스",
+       "count": 11,
+       "sumValue": 15918,
+       "avgChange": 7.96,
+       "todayChange": 10.96,
+       "todayValue": 1664
+      },
+      {
+       "rank": 2,
+       "name": "삼성전기",
+       "count": 10,
+       "sumValue": 141584,
+       "avgChange": 7.24,
+       "todayChange": 11.33,
+       "todayValue": 18745
+      },
+      {
+       "rank": 3,
+       "name": "심텍",
+       "count": 9,
+       "sumValue": 19495,
+       "avgChange": 7.43,
+       "todayChange": 4.96,
+       "todayValue": 2414
+      }
+     ],
+     "tiedOut": [
+      "코리아써키트",
+      "티엘비"
+     ]
+    },
+    {
+     "rank": 3,
      "theme": "로봇",
      "stocksToday": 11,
      "top": [
@@ -23076,32 +23156,6 @@
        "avgChange": 9.88,
        "todayChange": 6.02,
        "todayValue": 1543
-      }
-     ],
-     "tiedOut": []
-    },
-    {
-     "rank": 3,
-     "theme": "MLCC(적층세라믹콘덴서)",
-     "stocksToday": 2,
-     "top": [
-      {
-       "rank": 1,
-       "name": "삼성전기",
-       "count": 4,
-       "sumValue": 54600,
-       "avgChange": 6.36,
-       "todayChange": 11.33,
-       "todayValue": 18745
-      },
-      {
-       "rank": 2,
-       "name": "대주전자재료",
-       "count": 1,
-       "sumValue": 857,
-       "avgChange": 12.5,
-       "todayChange": 12.5,
-       "todayValue": 857
       }
      ],
      "tiedOut": []
@@ -23150,17 +23204,35 @@
     },
     {
      "rank": 2,
-     "theme": "MLCC(적층세라믹콘덴서)",
-     "stocksToday": 1,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 5,
      "top": [
       {
        "rank": 1,
+       "name": "이수페타시스",
+       "count": 11,
+       "sumValue": 17184,
+       "avgChange": 7.74,
+       "todayChange": 5.43,
+       "todayValue": 1914
+      },
+      {
+       "rank": 2,
        "name": "삼성전기",
-       "count": 5,
-       "sumValue": 74112,
-       "avgChange": 6.02,
+       "count": 10,
+       "sumValue": 145934,
+       "avgChange": 6.74,
        "todayChange": 4.7,
        "todayValue": 19512
+      },
+      {
+       "rank": 3,
+       "name": "티엘비",
+       "count": 10,
+       "sumValue": 9620,
+       "avgChange": 9.45,
+       "todayChange": 5.97,
+       "todayValue": 963
       }
      ],
      "tiedOut": []
@@ -23211,17 +23283,26 @@
    "themes": [
     {
      "rank": 1,
-     "theme": "MLCC(적층세라믹콘덴서)",
-     "stocksToday": 1,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 2,
      "top": [
       {
        "rank": 1,
        "name": "삼성전기",
-       "count": 6,
-       "sumValue": 93383,
-       "avgChange": 5.5,
+       "count": 10,
+       "sumValue": 144176,
+       "avgChange": 6.08,
        "todayChange": 2.87,
        "todayValue": 19271
+      },
+      {
+       "rank": 2,
+       "name": "두산",
+       "count": 8,
+       "sumValue": 11919,
+       "avgChange": 7.32,
+       "todayChange": 3.62,
+       "todayValue": 2108
       }
      ],
      "tiedOut": []
@@ -23229,7 +23310,7 @@
     {
      "rank": 2,
      "theme": "전선/전력설비",
-     "stocksToday": 9,
+     "stocksToday": 8,
      "top": [
       {
        "rank": 1,
@@ -23264,8 +23345,7 @@
       "산일전기",
       "LS",
       "일진전기",
-      "비츠로테크",
-      "계양전기"
+      "비츠로테크"
      ]
     },
     {
@@ -23329,6 +23409,41 @@
     },
     {
      "rank": 2,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 8,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성전기",
+       "count": 11,
+       "sumValue": 165834,
+       "avgChange": 6.2,
+       "todayChange": 7.44,
+       "todayValue": 21658
+      },
+      {
+       "rank": 2,
+       "name": "이수페타시스",
+       "count": 11,
+       "sumValue": 18084,
+       "avgChange": 7.49,
+       "todayChange": 7.41,
+       "todayValue": 1787
+      },
+      {
+       "rank": 3,
+       "name": "티엘비",
+       "count": 10,
+       "sumValue": 10090,
+       "avgChange": 8.99,
+       "todayChange": 6.72,
+       "todayValue": 1041
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
      "theme": "전선/전력설비",
      "stocksToday": 11,
      "top": [
@@ -23366,23 +23481,6 @@
       "LS",
       "일진전기"
      ]
-    },
-    {
-     "rank": 3,
-     "theme": "MLCC(적층세라믹콘덴서)",
-     "stocksToday": 1,
-     "top": [
-      {
-       "rank": 1,
-       "name": "삼성전기",
-       "count": 7,
-       "sumValue": 115041,
-       "avgChange": 5.78,
-       "todayChange": 7.44,
-       "todayValue": 21658
-      }
-     ],
-     "tiedOut": []
     }
    ]
   }

@@ -32,6 +32,9 @@ dashboard/bt/flow_*.js
 dashboard/bt/meta.js
 dashboard/bt/index.js
 
+# 로컬 미리보기용 빌드 결과 — docs/index.html과 내용이 같아서 배포본만 추적한다 (2026-12-03)
+dashboard/index.html
+
 # 원본 참고 엑셀(개인 자료, Pages 서빙에 불필요)
 reference/
 

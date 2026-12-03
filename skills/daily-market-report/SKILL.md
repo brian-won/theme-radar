@@ -26,7 +26,7 @@ description: 한국 주식 일일 시황/테마 리포트를 만들어 "테마 �
 python scripts/market_screen.py [YYYYMMDD]   # 생략 시 최근 영업일
 ```
 - pykrx로 시가총액 300억+, ETF/ETN/스팩/우선주 제외 후 (거래대금, 등락률) 캐스케이드 임계값(500억/3% → 500억/2% → 300억/2%, 20종목 초과 시 완화 중단)으로 스크리닝.
-- 조회일이 당일이면 KIS API로 KRX+NXT 통합(애프터마켓 포함) 수치로 자동 보정됨 — `docs/product-spec.md`의 배경 설명 참고.
+- 조회일이 당일이면 KIS API로 KRX+NXT 통합(애프터마켓 포함) 수치로 자동 보정됨 — `guides/product-spec.md`의 배경 설명 참고.
 - 결과 JSON에 `index`(코스피/코스닥 등락률·거래대금·이평선), `applied_screen_tier`, `stocks`(테마/재료는 비어있음) 포함.
 
 ### 2. 테마/재료 리서치
@@ -58,6 +58,7 @@ python scripts/market_screen.py [YYYYMMDD]   # 생략 시 최근 영업일
 - **큰 틀(인포스탁 테마) / 작은 틀(세부 테마) — 2026-10-22 개편**: daily_detail의 그룹 `theme`은 그날의 구체적인 **작은 틀** 이름이고, 대시보드는 `data/theme_taxonomy.json`의 `mapping`(작은 틀 → 큰 틀)으로 다시 묶어 **큰 틀 단위로 1~3위를 매긴다**(대시보드 JS `buildFrameDetail()`, 리포트·테마·관심종목·통계 탭 모두 이 기준). 큰 틀 이름은 인포스탁 'Daily 특징 테마'(https://www.infostock.co.kr/Theme/DailyFeaturedTheme, 로그인 없이 목록 제목 열람 가능)에 실제로 쓰인 표기를 따른다.
   - 새 작은 틀이 생기면 **반드시 `theme_taxonomy.json`의 `mapping`에 큰 틀을 지정**할 것(빠지면 `build_dashboard.py`가 경고를 출력하고 작은 틀 이름이 그대로 큰 틀로 표시됨). 맞는 인포스탁 큰 틀이 없으면 **사용자에게 큰 틀 이름을 확인받고** 추가(2026-10-22 사용자 지시). 사용자 승인으로 추가된 큰 틀: 신규상장(IPO), 지주사/밸류업, 게임, LED, 품절주, 경기방어주, AI 소프트웨어/플랫폼, 기타, 남북경협, 비철금속/귀금속, 유통/소비재, 여름/제습기, 日제품 불매운동(애국기업), 탈 플라스틱(친환경/생분해성), 핵융합에너지/초전도체(2026-11-10~11), 스마트글라스/AR(VR)(2026-11-16). 철도는 방위산업/전쟁 및 테러로, 카지노는 유통/소비재로.
   - 한 종목이 같은 날 여러 작은 틀에 해당하면 **각 작은 틀 그룹에 중복 기재해도 됨**(사용자 지시). 큰 틀 합계·평균은 대시보드가 종목 중복을 빼고 계산한다.
+  - **삼성전기 분류(2026-12-03 사용자 지시)**: MLCC와 반도체 기판은 큰 틀을 따로 둔다. 삼성전기는 **기본적으로 반도체 기판**(FC-BGA도 하므로, 그날 기판 작은 틀 그룹에 넣음)으로 분류한다. 같은 날 **MLCC 소형주(삼화콘덴서·코칩·아모텍 등)가 함께 급등**하면 MLCC로 판단해 MLCC 그룹에 넣는다. 대주전자재료(MLCC 소재)만 함께 오른 날은 삼성전기를 기판에 두고 대주전자재료만 MLCC에 둔다. 11/10~12/03 기록은 이 규칙으로 고쳤고, 그 이전 날짜는 사용자가 요청할 때만 고친다.
 
 ### 3-1. 캘린더 이벤트 갱신 (2026-11-24 추가, 매 스크리닝)
 `skills/catalyst-calendar/SKILL.md`를 읽고 `data/catalysts.json`에 다음 세 가지를 반영한다(빌드 전).
@@ -75,7 +76,7 @@ python scripts/market_screen.py [YYYYMMDD]   # 생략 시 최근 영업일
 - 보고에 "종목 분석: …"을 한 줄로 적는다.
 
 ### 3-3. 선물 포지션 분석 (2026-12-01 추가, 매 스크리닝)
-**`skills/futures-flow/SKILL.md`를 읽고 따른다**(해석 순서·금지 사항·보완 지표 설명). 근거 문서: `docs/선물_수급_정리.docx` + 보완 방법 `skills/futures-flow/references/methods.md`.
+**`skills/futures-flow/SKILL.md`를 읽고 따른다**(해석 순서·금지 사항·보완 지표 설명). 근거 문서: `guides/선물_수급_정리.docx` + 보완 방법 `skills/futures-flow/references/methods.md`.
 - `python scripts/fetch_investor_flows.py`(4단계 항목)를 **먼저** 실행해 그날 선물·현물 투자자별 순매수를 받은 뒤 `python scripts/futures_position.py` 실행(KIS 키, 약 10초) → `data/futures_position.json`.
   - KIS에서 근월물 선물 종가(월물 코드 `A01`+연도 끝자리+결제월, 예 `A01612`)·코스피200·시장 베이시스·코스피 프로그램 차익/비차익(억원)을 받고, 문서 규칙으로 날짜별 자동 분석 문장(외국인 현·선물 방향, 금투 차익 모양, 프로그램, 베이시스, 가격·미결제약정, 월물 누적, 만기)을 만든다.
   - **미결제약정·이론 베이시스는 KIS가 실행 시점 값만 줘서 그날 장 마감 뒤에 실행해야 그날 값으로 쌓인다**(다음 날 실행하면 그 전날 값은 전날 미결제약정만 역산됨). 키가 없으면 `--no-fetch`로 저장된 값만 다시 계산.
@@ -94,7 +95,7 @@ python scripts/market_screen.py [YYYYMMDD]   # 생략 시 최근 영업일
 - **`python scripts/fetch_recent_prices.py --today`(일일 스크리닝 때 매번 실행, 2026-11-23 사용자 지시)** → 그날 큰 틀 **1~4위 그룹에 든 그날 종목만**(보통 10~20개, 30초 안팎) 최근 5거래일 시세를 받아 `data/recent_prices.json`에 **합친다**(예전 일자 값·다른 종목·공통 `dates`는 그대로). `daily_reports.json`·`daily_detail_with_reasons.json`에 그날을 넣은 **뒤**, 빌드 전에 실행. 관심종목 탭은 카드마다 그 카드 종목들이 가진 최근 5일로 열 제목을 잡으므로 1~4위 카드는 새 날짜로 보이고, 그 카드의 예전 종목은 빈칸(—)일 수 있다(사용자가 고른 범위).
 - `python scripts/fetch_recent_prices.py`(옵션 없음, 전체 종목) → 관심종목 탭 전 종목의 최근 5거래일 시세와 코스피/코스닥 구분을 `data/recent_prices.json`에 새로 씀. **사용자가 요청할 때만 실행한다**(2026-11-13 사용자 지시 — 일일 작업에서는 위 `--today`만). ( KRX_ID/KRX_PW·KIS_APP_KEY/KIS_APP_SECRET 필요. 시세는 KIS 기간별 시세 API를 KRX+NXT 통합(UN) 기준으로 조회하며 172종목 기준 약 3분 소요, 모의투자 초당 2건 제한. 종목명은 공백·&·괄호를 뺀 표기로 pykrx와 매칭하며 미매칭·조회 실패 종목은 로그로 출력됨).
 - `python scripts/fetch_investor_flows.py` 실행(2026-11-09 추가, 2026-11-11 코스피200 선물(계약)·콜·풋옵션(억원)을 KIS 시장별 투자자매매동향(일별)으로 함께 받음 — KIS 키 필요, 최근 300거래일을 매번 덮어씀) → 시황 탭 '거래주체별 순매수' 블록(개인·외국인·기관 + 기관 세부 금융투자·투신·연기금, 코스피·코스닥, 단위 억원)용 KRX 투자자별 순매수를 `data/investor_flows.json`에 합침. 표의 코스피·코스닥 묶음은 각각 맨 왼쪽(개인 앞)에 그 지수 등락률 칸이 붙는다(2026-11-23, 시황 표와 같은 `marketRows()` 값, 기간 합계 줄은 기간 누적 등락률(복리)). 인자 없으면 `daily_reports.json` 날짜 중 빠진 날 + 가장 최근 리포트 날짜를 받고, 날짜를 주면 그 날짜까지 받음(KRX_ID/KRX_PW 필요, 수 초). 장 마감 전이면 그날 값이 없다고 경고가 나오니 마감 후 다시 실행. `build_dashboard.py`가 빠진 날짜를 경고로 알려 줌.
-- `python scripts/build_dashboard.py` 실행 → `dashboard/index.html`(로컬 미리보기)과 `docs/index.html`(GitHub Pages 배포본, 내용 동일)을 재생성. 이 파일은 데이터가 내장된 완전한 정적 HTML이라 서버/네트워크/Claude API 없이 더블클릭만으로 어떤 브라우저·어떤 AI 도구에서도 열람/수정 가능하다.
+- `python scripts/build_dashboard.py` 실행 → `dashboard/index.html`(로컬 미리보기, git 제외)과 `docs/index.html`(GitHub Pages 배포본, 내용 동일, 커밋 대상)을 재생성. 이 파일은 데이터가 내장된 완전한 정적 HTML이라 서버/네트워크/Claude API 없이 더블클릭만으로 어떤 브라우저·어떤 AI 도구에서도 열람/수정 가능하다.
 - **실제 서비스(웹/폰)에 반영하려면 빌드만으로 끝나지 않고 `git add -A && git commit && git push`까지 해야 한다** — `https://brian-won.github.io/theme-radar/`는 GitHub Pages가 `main` 브랜치 `docs/` 폴더를 서빙하는 것이라, 푸시 전까지는 로컬 파일만 갱신된 상태다.
 - HTML 골격/스타일/JS 로직을 바꿀 때는 `dashboard/template.html`(`/*__SNAPSHOT__*/` 플레이스홀더 포함)을 고치고 다시 빌드할 것 — `dashboard/index.html`을 직접 수정하면 다음 빌드 때 덮어써진다.
 - 발행 전 `node --check`로 인라인 `<script>` 문법을 검증하고, DOM을 최소 스텁으로 채운 Node에서 `computeThemeStats`/`groupDetailTable` 같은 핵심 함수를 직접 호출해 종목 수 합계 등을 검산할 것.
@@ -116,5 +117,5 @@ python scripts/market_screen.py [YYYYMMDD]   # 생략 시 최근 영업일
 
 ## 참고 파일
 - `scripts/market_screen.py`, `scripts/kis_client.py` — 스크리닝/KIS 연동 코드
-- `docs/product-spec.md` — 임계값·필터·KIS 통합 배경 설명
+- `guides/product-spec.md` — 임계값·필터·KIS 통합 배경 설명
 - `reference/테마일지_9월.xlsx` — 재료 문체·순위 규칙의 원본 예시

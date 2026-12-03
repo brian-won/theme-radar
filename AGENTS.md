@@ -6,7 +6,7 @@
 - 기억이나 추측으로 답하지 말 것. 코드/설정/최신 정보는 반드시 직접 탐색(파일 열람, grep, 웹 검색)해서 검증 후 답할 것.
 - 기존 코드 구조·변수명·API 스키마를 임의로 추측해 작성하지 말 것. 항상 실제 코드를 확인 후 작성할 것.
 - 모든 답변과 작업 보고는 한국어로, 간결하고 명확하게 작성할 것.
-- 답변 마지막에 열람한 파일을 명시할 것. 예: `열람파일: docs/architecture.md 외 1개`
+- 답변 마지막에 열람한 파일을 명시할 것. 예: `열람파일: guides/architecture.md 외 1개`
 - 반복되는 전문 작업(포맷 변환, 특정 워크플로우 등)이 필요하면 `skills/` 폴더에 관련 스킬이 있는지 확인할 것(작성법은 `skills/skill-creator/SKILL.md` 참고). 단순 질문에는 생략 가능. **코덱스는 스킬 자동 탐색 기능이 없으므로 이 지시가 유일한 근거다 — 명시적으로 확인할 것.**
 
 ## 2. 프로젝트 개요
@@ -30,11 +30,12 @@ python scripts/build_bt_data.py              # 원본 → 분석 탭 시세 조�
 node scripts/bt_run.js --defaults            # 20개 기법 기본값 결과 → data/bt_defaults.json (조각을 새로 만든 뒤, 빌드 전에 실행)
 node --test tests/bt                         # 백테스트 엔진 테스트(dashboard/bt/engine.js·strategies.js 를 고치면 반드시 실행)
 python -m unittest discover -s tests/py      # 파이썬 테스트: 종목 분석 대상·기술적 분석·선물 포지션·캘린더(한국 시간·별점)·문서 변환(scripts/thesis_targets.py·tech_check.py·build_dashboard.py를 고치면 반드시 실행)
-python scripts/build_dashboard.py            # data/*.json → dashboard/index.html + docs/index.html (GitHub Pages 배포용, 내용 동일. 백테스트 엔진·기본값 결과도 내장)
+python scripts/build_dashboard.py            # data/*.json → docs/index.html(GitHub Pages 배포용, git 추적) + dashboard/index.html(로컬 미리보기, 내용 동일·git 제외). 백테스트 엔진·기본값 결과도 내장)
+python scripts/export_starter_kit.py         # 다른 사람용 설치 키트(개인정보 제거·자리표시자, 백테스트 원본 포함) → ../theme-radar-starter-kit(.zip). 안내 원본은 starter-kit/ (**사용자가 요청할 때만**)
 git add -A && git commit -m "..." && git push    # docs/index.html 갱신을 실제 배포(https://brian-won.github.io/theme-radar/)에 반영하려면 푸시까지 해야 함
 # 필요 환경변수: KRX_ID, KRX_PW (data.krx.co.kr 회원) / KIS_APP_KEY, KIS_APP_SECRET (KIS 모의투자, 애프터마켓+NXT 통합 보정·관심종목 5일 시세에 사용)
 ```
-테스트는 백테스트 엔진(`node --test tests/bt`)과 파이썬(`python -m unittest discover -s tests/py`) 두 가지이고 둘 다 `scripts/verify-task.sh` 4단계에 연결됨. lint/typecheck는 아직 미구성 — 구성 시 이 섹션을 갱신할 것.
+전체 검증은 `bash scripts/verify-task.sh` 한 번(약 10초): ①비밀값 유출 ②data JSON·빌드 결과 일치 ③파이썬·JS 문법(ruff 설치 시 린트 포함) ④테스트(`node --test tests/bt`, `python -m unittest discover -s tests/py`). 타입체크는 쓰지 않음.
 
 ## 4. 핵심 절대 규칙 (Boundaries & Invariants)
 어떠한 경우에도 무시·우회할 수 없는 규칙입니다.
@@ -42,21 +43,22 @@ git add -A && git commit -m "..." && git push    # docs/index.html 갱신을 실
 - `KRX_ID`/`KRX_PW`, 증권사 API 키, Telegram/Kakao 토큰 등은 환경 변수로만 관리하고 절대 코드/문서에 하드코딩하지 않는다.
 - `.env`, 시크릿·인증 토큰은 코드에 하드코딩하지 않는다.
 - `rm -rf`, `DROP TABLE` 등 파괴적 명령어는 실행 전 사용자에게 반드시 고지한다.
-- 작업 완료 선언 전 lint·typecheck·test가 모두 통과(Zero-Error)해야 한다.
+- 작업 완료 선언 전 `bash scripts/verify-task.sh`가 전부 통과(Zero-Error)해야 한다.
 
 ## 5. 하위 문서 지형도 (필요할 때만 탐색)
 ```text
-docs/architecture.md       # 레이어 경계, 의존성 방향, 모듈 크기 제약
-docs/coding-convention.md  # 네이밍, 타입 안전성, 커밋/PR 규칙
-docs/product-spec.md       # 기능 명세, 완료 정의(Definition of Done)
-docs/security.md           # 인증/권한, 민감정보 처리, 데이터 보호
+guides/                    # 설계 문서(docs/는 GitHub Pages 공개 폴더라 index.html·bt/만 둔다)
+  ├── architecture.md        # 데이터 흐름, 탭별 원본 파일, 폴더 경계, 외부 호출 원칙
+  ├── coding-convention.md   # 이름·언어·스크립트 공통 형태·커밋 메시지 규칙
+  ├── product-spec.md        # 탭별 기능, 매일 순서, 사용자 스토리, 완료 정의(DoD)
+  └── security.md            # 비밀값 보관, 공개 범위, Supabase 한계, 스타터 키트
 skills/                    # 재사용 가능한 작업 절차 (SKILL.md 표준)
   ├── skill-creator/         # 새 스킬 생성/수정 방법
-  ├── daily-market-report/   # 일일 시황 스크리닝→Notion 기록→대시보드 갱신 전체 절차 (3-3 선물 포지션 분석 포함, 상승 이유 출처·인포스탁 소급 검증·추정 종목 규칙 포함 — 스크리닝 전 반드시 읽을 것. 상승 이유는 2026-11-24부터 시황 문구 없이 재료만 2~3문장 한 문단)
+  ├── daily-market-report/   # 일일 시황 스크리닝→Notion 기록→대시보드 갱신 전체 절차 (3-3 선물 포지션 분석 포함, 상승 이유 출처·인포스탁 소급 검증·추정 종목 규칙 포함 — 스크리닝 전 반드시 읽을 것. 상승 이유는 2026-11-24부터 시황 문구 없이 재료만 2~3문장 한 문단. 삼성전기 테마 분류 규칙(기본 반도체 기판, MLCC 소형주 동반 급등 시 MLCC) 포함)
   ├── us-kr-sector-mapping/  # 미국 섹터 종목 ↔ 한국 연관 종목 매핑 조회·수정 → 대시보드 관심종목(해외) 탭 반영
   ├── catalyst-calendar/     # 캘린더 탭(data/catalysts.json): 1~3위 테마 일정·지난 이벤트 결과값(매일), 다음 달 매크로 일정(매달 말)
   ├── theme-thesis/          # 종목 분석(매일): 그날 1~3위 테마별 25거래일 등장 1~3위(최대 9종목) → data/theses/<종목>.md
-  └── futures-flow/          # 선물 포지션 분석(매일): 기준 문서 docs/선물_수급_정리.docx + 보완 방법(평단·z·쌍끌이·옵션 합성·롤오버) → data/futures_notes.json
+  └── futures-flow/          # 선물 포지션 분석(매일): 기준 문서 guides/선물_수급_정리.docx + 보완 방법(평단·z·쌍끌이·옵션 합성·롤오버) → data/futures_notes.json
 ```
 
 ## 6. 에이전트 오답 노트 (실제로 발생한 실수만 기록)
