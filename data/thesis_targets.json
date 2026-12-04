@@ -1334,6 +1334,10 @@
    "ticker": "180640",
    "market": "KOSPI"
   },
+  "한컴위드": {
+   "ticker": "054920",
+   "market": "KOSDAQ"
+  },
   "한켐": {
    "ticker": "457370",
    "market": "KOSDAQ"
@@ -23481,6 +23485,95 @@
       "LS",
       "일진전기"
      ]
+    }
+   ]
+  },
+  "2026-12-04": {
+   "from": "2026-11-02",
+   "to": "2026-12-04",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "양자암호/양자컴퓨팅",
+     "stocksToday": 6,
+     "top": [
+      {
+       "rank": 1,
+       "name": "엑스게이트",
+       "count": 1,
+       "sumValue": 5934,
+       "avgChange": 22.44,
+       "todayChange": 22.44,
+       "todayValue": 5934
+      },
+      {
+       "rank": 2,
+       "name": "드림시큐리티",
+       "count": 1,
+       "sumValue": 1921,
+       "avgChange": 2.46,
+       "todayChange": 2.46,
+       "todayValue": 1921
+      },
+      {
+       "rank": 3,
+       "name": "한컴위드",
+       "count": 1,
+       "sumValue": 1269,
+       "avgChange": 17.27,
+       "todayChange": 17.27,
+       "todayValue": 1269
+      }
+     ],
+     "tiedOut": [
+      "한국정보인증",
+      "우리넷",
+      "한국전자인증"
+     ]
+    },
+    {
+     "rank": 2,
+     "theme": "AI 인프라 관련주",
+     "stocksToday": 1,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성에스디에스",
+       "count": 2,
+       "sumValue": 5543,
+       "avgChange": 4.67,
+       "todayChange": 3.01,
+       "todayValue": 4519
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "보안주(정보)",
+     "stocksToday": 2,
+     "top": [
+      {
+       "rank": 1,
+       "name": "지니언스",
+       "count": 5,
+       "sumValue": 12941,
+       "avgChange": 14.05,
+       "todayChange": 10.6,
+       "todayValue": 3581
+      },
+      {
+       "rank": 2,
+       "name": "파수AI",
+       "count": 3,
+       "sumValue": 1645,
+       "avgChange": 23.44,
+       "todayChange": 20.31,
+       "todayValue": 631
+      }
+     ],
+     "tiedOut": []
     }
    ]
   }

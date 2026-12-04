@@ -1,6 +1,6 @@
 {
   "_note": "캘린더 탭 이벤트 원본. 형식·갱신 규칙은 skills/catalyst-calendar/SKILL.md. date/time은 현지 날짜·시각(tz: ET=미국 동부, KST, CET, JST, PT). 한국 시간(kst)은 build_dashboard.py가 계산해 넣으므로 여기 적지 않는다. metrics[].actual은 발표 전 null, 발표 후 값을 채운다. stars(1~3)는 시장 가격 영향 순 중요도(Claude 1차 판단). 사용자가 바꾼 등급은 starRules[series]에 저장하고 같은 series의 이후 이벤트에도 적용한다.",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "macroMonths": [
     "2026-11",
     "2026-12"
@@ -692,7 +692,14 @@
       },
       "addedOn": "2026-12-03",
       "addedFrom": "2026-12-03 스크리닝 2위 전선/전력설비",
-      "result": null
+      "result": {
+        "summary": "트럼프 대통령이 3일(현지시간) 워싱턴 내무부 청사에서 BAAJA(초당적 미국 생활비 부담 완화 및 일자리법)에 서명했다. 연방 인허가 검토를 최장 60일로 제한하고 소송 제기 기한을 150일로 줄이는 내용으로, 백악관은 최대 1조5천억 달러 신규 투자를 기대했다.",
+        "source": {
+          "label": "The Hill",
+          "url": "https://thehill.com/policy/energy-environment/6256492-trump-bipartisan-permitting-reform-bill-baaja"
+        },
+        "checkedOn": "2026-12-04"
+      }
     }
   ]
 }
