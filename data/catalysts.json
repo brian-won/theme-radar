@@ -239,15 +239,15 @@
         {
           "label": "비농업 고용",
           "unit": "만 명",
-          "forecast": null,
-          "previous": null,
+          "forecast": 9.0,
+          "previous": 16.5,
           "actual": null
         },
         {
           "label": "실업률",
           "unit": "%",
-          "forecast": null,
-          "previous": null,
+          "forecast": 4.1,
+          "previous": 4.1,
           "actual": null
         }
       ],
@@ -257,7 +257,8 @@
       },
       "addedOn": "2026-11-24",
       "addedFrom": "월간 매크로",
-      "result": null
+      "result": null,
+      "note": "예상치는 FactSet 조사 기준(비농업 고용 9만 명, 매체별 8만~9.2만 명), 실업률 4.1% 유지 예상. 12/8~9 FOMC 전 마지막 고용보고서."
     },
     {
       "id": "2026-12-09-us-fomc",
