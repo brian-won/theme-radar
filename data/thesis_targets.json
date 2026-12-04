@@ -898,6 +898,10 @@
    "ticker": "356680",
    "market": "KOSDAQ"
   },
+  "엑시콘": {
+   "ticker": "092870",
+   "market": "KOSDAQ"
+  },
   "엔비알모션": {
    "ticker": "0004V0",
    "market": "KOSDAQ"
@@ -1301,6 +1305,10 @@
   "한미약품": {
    "ticker": "128940",
    "market": "KOSPI"
+  },
+  "한빛레이저": {
+   "ticker": "452190",
+   "market": "KOSDAQ"
   },
   "한선엔지니어링": {
    "ticker": "452280",
@@ -23495,42 +23503,38 @@
    "themes": [
     {
      "rank": 1,
-     "theme": "양자암호/양자컴퓨팅",
-     "stocksToday": 6,
+     "theme": "보안주(정보)",
+     "stocksToday": 8,
      "top": [
       {
        "rank": 1,
+       "name": "지니언스",
+       "count": 5,
+       "sumValue": 12941,
+       "avgChange": 14.05,
+       "todayChange": 10.6,
+       "todayValue": 3581
+      },
+      {
+       "rank": 2,
        "name": "엑스게이트",
-       "count": 1,
-       "sumValue": 5934,
-       "avgChange": 22.44,
+       "count": 3,
+       "sumValue": 9374,
+       "avgChange": 10.57,
        "todayChange": 22.44,
        "todayValue": 5934
       },
       {
-       "rank": 2,
-       "name": "드림시큐리티",
-       "count": 1,
-       "sumValue": 1921,
-       "avgChange": 2.46,
-       "todayChange": 2.46,
-       "todayValue": 1921
-      },
-      {
        "rank": 3,
-       "name": "한컴위드",
-       "count": 1,
-       "sumValue": 1269,
-       "avgChange": 17.27,
-       "todayChange": 17.27,
-       "todayValue": 1269
+       "name": "파수AI",
+       "count": 3,
+       "sumValue": 1645,
+       "avgChange": 23.44,
+       "todayChange": 20.31,
+       "todayValue": 631
       }
      ],
-     "tiedOut": [
-      "한국정보인증",
-      "우리넷",
-      "한국전자인증"
-     ]
+     "tiedOut": []
     },
     {
      "rank": 2,
@@ -23551,29 +23555,40 @@
     },
     {
      "rank": 3,
-     "theme": "보안주(정보)",
-     "stocksToday": 2,
+     "theme": "반도체 장비/재료/부품",
+     "stocksToday": 4,
      "top": [
       {
        "rank": 1,
-       "name": "지니언스",
-       "count": 5,
-       "sumValue": 12941,
-       "avgChange": 14.05,
-       "todayChange": 10.6,
-       "todayValue": 3581
+       "name": "엑시콘",
+       "count": 3,
+       "sumValue": 1974,
+       "avgChange": 7.6,
+       "todayChange": 5.61,
+       "todayValue": 912
       },
       {
        "rank": 2,
-       "name": "파수AI",
-       "count": 3,
-       "sumValue": 1645,
-       "avgChange": 23.44,
-       "todayChange": 20.31,
-       "todayValue": 631
+       "name": "브이엠",
+       "count": 2,
+       "sumValue": 2392,
+       "avgChange": 7.21,
+       "todayChange": 7.54,
+       "todayValue": 1807
+      },
+      {
+       "rank": 3,
+       "name": "한빛레이저",
+       "count": 1,
+       "sumValue": 624,
+       "avgChange": 8.15,
+       "todayChange": 8.15,
+       "todayValue": 624
       }
      ],
-     "tiedOut": []
+     "tiedOut": [
+      "티이엠씨"
+     ]
     }
    ]
   }
