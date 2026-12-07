@@ -1,6 +1,6 @@
 {
   "_note": "캘린더 탭 이벤트 원본. 형식·갱신 규칙은 skills/catalyst-calendar/SKILL.md. date/time은 현지 날짜·시각(tz: ET=미국 동부, KST, CET, JST, PT). 한국 시간(kst)은 build_dashboard.py가 계산해 넣으므로 여기 적지 않는다. metrics[].actual은 발표 전 null, 발표 후 값을 채운다. stars(1~3)는 시장 가격 영향 순 중요도(Claude 1차 판단). 사용자가 바꾼 등급은 starRules[series]에 저장하고 같은 series의 이후 이벤트에도 적용한다.",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-07",
   "macroMonths": [
     "2026-11",
     "2026-12"
@@ -241,14 +241,14 @@
           "unit": "만 명",
           "forecast": 9.0,
           "previous": 16.5,
-          "actual": null
+          "actual": -0.6
         },
         {
           "label": "실업률",
           "unit": "%",
           "forecast": 4.1,
           "previous": 4.1,
-          "actual": null
+          "actual": 4.0
         }
       ],
       "source": {
@@ -257,7 +257,14 @@
       },
       "addedOn": "2026-11-24",
       "addedFrom": "월간 매크로",
-      "result": null,
+      "result": {
+        "summary": "11월 비농업 고용이 6천 명 줄어 예상(9만 명 증가)을 크게 밑돌았고 9·10월 고용도 합계 7만8천 명 하향 수정됐다. 실업률은 4.0%로 내렸지만 경제활동참가율이 61.8%로 낮아진 영향이고, 임금 상승률은 연 3.0%로 둔화했다.",
+        "source": {
+          "label": "Fox Business",
+          "url": "https://foxbusiness.com/economy/us-jobs-report-november-2026"
+        },
+        "checkedOn": "2026-12-07"
+      },
       "note": "예상치는 FactSet 조사 기준(비농업 고용 9만 명, 매체별 8만~9.2만 명), 실업률 4.1% 유지 예상. 12/8~9 FOMC 전 마지막 고용보고서."
     },
     {
