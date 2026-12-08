@@ -4615,9 +4615,9 @@
   //   ③ RSI(14) + 30·70 기준선  ④ MACD(12,26,9) 선 + 히스토그램 막대
   //   달이 바뀌는 날에 세로 경계선과 'N월' 표기, 마우스·손가락을 올리면 그날 값을 툴팁으로 보여 준다.
   //   2026-12-08: 가격 칸을 '실선(종가)'과 '봉(일봉 캔들)' 중 고를 수 있다. 봉은 한국 표기 — 양봉(종가>시가) 빨강·음봉(종가<시가) 파랑,
-  //   둘 다 속이 찬 몸통, 시가=종가(도지)는 전일 종가 대비로 색을 정한다. 선택은 localStorage themeRadar.tsChartType(기본 실선).
+  //   둘 다 속이 찬 몸통, 시가=종가(도지)는 전일 종가 대비로 색을 정한다. 선택은 localStorage themeRadar.tsChart(2026-12-08 사용자 요청으로 기본 봉 — 기본이 실선이던 때 저장된 옛 키 tsChartType은 읽지 않는다).
   var TS_CHART = null;
-  var TS_CHART_TYPE = (function () { try { return localStorage.getItem('themeRadar.tsChartType') === 'candle' ? 'candle' : 'line'; } catch (e) { return 'line'; } })();
+  var TS_CHART_TYPE = (function () { try { return localStorage.getItem('themeRadar.tsChart') === 'line' ? 'line' : 'candle'; } catch (e) { return 'candle'; } })();
   function tsHasOhlc(s) { return !!(s && s.open && s.high && s.low && s.open.length === s.dates.length); }
   function tsChartSvg(name, asof) {
     var s = ((SNAPSHOT.techChecks || {}).series || {})[name];
@@ -4749,7 +4749,7 @@
       b.addEventListener('click', function () {
         if (b.disabled || b.getAttribute('aria-pressed') === 'true') return;
         TS_CHART_TYPE = b.getAttribute('data-ct');
-        try { localStorage.setItem('themeRadar.tsChartType', TS_CHART_TYPE); } catch (e) { /* 저장 못 해도 이번 화면은 바뀐다 */ }
+        try { localStorage.setItem('themeRadar.tsChart', TS_CHART_TYPE); } catch (e) { /* 저장 못 해도 이번 화면은 바뀐다 */ }
         var y = window.scrollY;
         tsRenderDetail();
         window.scrollTo(0, y);
