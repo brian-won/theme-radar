@@ -143,6 +143,10 @@ class TestCompute(unittest.TestCase):
         s = t.series(o, max(o))
         self.assertEqual(len(s["dates"]), t.SERIES_DAYS)
         self.assertEqual(s["close"][-1], 200.0)
+        # 봉차트용 시가·고가·저가(2026-12-08): 종가와 같은 길이·같은 날짜 순서
+        for k, src in (("open", "o"), ("high", "h"), ("low", "l")):
+            self.assertEqual(len(s[k]), t.SERIES_DAYS, k)
+            self.assertEqual(s[k][-1], o[s["dates"][-1]][src], k)
         self.assertEqual(s["ma20"][-1], round(sum(closes[-20:]) / 20, 1))
         short = t.series(make_ohlcv(closes[:50]), "2025-02-19")
         self.assertIsNone(short["ma60"][-1])

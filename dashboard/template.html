@@ -930,6 +930,9 @@
   .ts-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .ts-legend i { width: 14px; height: 2px; display: inline-block; }
   .ts-legend i.dash { background: repeating-linear-gradient(90deg, var(--text-muted) 0 4px, transparent 4px 7px); }
+  .ts-legend i.cdl { width: 7px; height: 11px; border-radius: 1px; }
+  .ts-chart-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 6px; font-size: 11.5px; color: var(--text-muted); }
+  .ts-chart-bar .inv-seg button:disabled { color: var(--text-muted); cursor: not-allowed; opacity: .6; }
   .ts-kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
   .ts-kv > div { background: var(--surface-alt); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .ts-kv .k { font-size: 11px; color: var(--text-muted); }
@@ -4595,7 +4598,7 @@
     }).join('') : '<p class="ts-empty">이 날짜에는 대상 종목이 없습니다.</p>';
   }
   // ---- 기술적 분석(2026-11-24): SNAPSHOT.techChecks.history[날짜][종목] — scripts/tech_check.py가 그날 대상만 계산
-  //      series[종목] = 최근 120거래일 종가·20/60/120일선(가장 최근 계산분). 숫자 판단은 모두 스크립트 규칙이고 화면은 보여 주기만 한다.
+  //      series[종목] = 최근 120거래일 시가·고가·저가·종가·20/60/120일선(가장 최근 계산분). 숫자 판단은 모두 스크립트 규칙이고 화면은 보여 주기만 한다.
   function tsTech(name, date) {
     var h = ((SNAPSHOT.techChecks || {}).history) || {};
     if (h[date] && h[date][name]) return h[date][name];
@@ -4611,10 +4614,15 @@
   //   ① 가격: 볼린저밴드(20, 2σ) 영역 + 종가·20/60/120일선  ② 거래대금 막대(억, 오른 날 빨강·내린 날 파랑)
   //   ③ RSI(14) + 30·70 기준선  ④ MACD(12,26,9) 선 + 히스토그램 막대
   //   달이 바뀌는 날에 세로 경계선과 'N월' 표기, 마우스·손가락을 올리면 그날 값을 툴팁으로 보여 준다.
+  //   2026-12-08: 가격 칸을 '실선(종가)'과 '봉(일봉 캔들)' 중 고를 수 있다. 봉은 한국 표기 — 양봉(종가>시가) 빨강·음봉(종가<시가) 파랑,
+  //   둘 다 속이 찬 몸통, 시가=종가(도지)는 전일 종가 대비로 색을 정한다. 선택은 localStorage themeRadar.tsChartType(기본 실선).
   var TS_CHART = null;
+  var TS_CHART_TYPE = (function () { try { return localStorage.getItem('themeRadar.tsChartType') === 'candle' ? 'candle' : 'line'; } catch (e) { return 'line'; } })();
+  function tsHasOhlc(s) { return !!(s && s.open && s.high && s.low && s.open.length === s.dates.length); }
   function tsChartSvg(name, asof) {
     var s = ((SNAPSHOT.techChecks || {}).series || {})[name];
     if (!s || !s.dates || s.dates.length < 2) return '';
+    var ohlc = tsHasOhlc(s), candle = ohlc && TS_CHART_TYPE === 'candle';
     var end = s.dates.indexOf(asof);
     if (end === -1) end = asof > s.dates[s.dates.length - 1] ? s.dates.length - 1 : -1;
     if (end < 1) return '';
@@ -4669,7 +4677,7 @@
     out.push('<text x="' + L + '" y="' + (H - 4) + '" font-size="' + FS + '" fill="var(--text-muted)">' + md(s.dates[0]) + '</text>');
     out.push('<text x="' + (L + PW) + '" y="' + (H - 4) + '" font-size="' + FS + '" fill="var(--text-muted)" text-anchor="end">' + md(s.dates[end]) + '</text>');
     // ① 가격 + 볼린저밴드
-    var pp = P[0], r = range(['close', 'ma20', 'ma60', 'ma120', 'bbU', 'bbL']), pad = (r[1] - r[0]) * 0.04;
+    var pp = P[0], r = range(['close', 'ma20', 'ma60', 'ma120', 'bbU', 'bbL'].concat(candle ? ['high', 'low'] : [])), pad = (r[1] - r[0]) * 0.04;
     scale(pp, r[0] - pad, r[1] + pad);
     var U = A('bbU'), Lo = A('bbL'), up = '', dn = '';
     for (i = 0; i < n; i++) {
@@ -4681,8 +4689,24 @@
     if (up) out.push('<path d="' + up + dn + 'Z" fill="var(--accent)" fill-opacity="0.08" stroke="none"/>');
     [r[0], (r[0] + r[1]) / 2, r[1]].forEach(function (v) { out.push(hline(pp, v, 'var(--border)'), ylab(pp, v, fmt(v))); });
     out.push(line(pp, 'bbU', 'var(--accent)', 1, '2 3'), line(pp, 'bbL', 'var(--accent)', 1, '2 3'));
-    out.push(line(pp, 'ma120', 'var(--text-muted)', 1.2, '5 3'), line(pp, 'ma60', 'var(--gold)', 1.2), line(pp, 'ma20', 'var(--accent)', 1.3), line(pp, 'close', 'var(--text-primary)', 1.8));
-    out.push('<circle cx="' + x(end).toFixed(1) + '" cy="' + pp.y(close[end]).toFixed(1) + '" r="3" fill="var(--text-primary)"/>');
+    if (candle) {
+      // 일봉: 꼬리(고가~저가) 선 + 몸통(시가~종가) 막대. 이평선이 봉 위에 보이도록 먼저 그린다.
+      var O = A('open'), Hi = A('high'), Lw = A('low');
+      for (i = 0; i < n; i++) {
+        if (!has(O[i]) || !has(close[i])) continue;
+        var prevC = i > 0 ? close[i - 1] : s.prevClose;
+        var col = close[i] > O[i] ? 'var(--up)' : close[i] < O[i] ? 'var(--down)'
+          : !has(prevC) || close[i] === prevC ? 'var(--text-secondary)' : close[i] > prevC ? 'var(--up)' : 'var(--down)';
+        var X1 = x(i).toFixed(1);
+        if (has(Hi[i]) && has(Lw[i])) out.push('<line x1="' + X1 + '" x2="' + X1 + '" y1="' + pp.y(Hi[i]).toFixed(1) + '" y2="' + pp.y(Lw[i]).toFixed(1) + '" stroke="' + col + '" stroke-width="1"/>');
+        var yo = pp.y(O[i]), yc = pp.y(close[i]);
+        out.push('<rect x="' + (x(i) - bw / 2).toFixed(1) + '" y="' + Math.min(yo, yc).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Math.abs(yc - yo)).toFixed(1) + '" fill="' + col + '"/>');
+      }
+      out.push(line(pp, 'ma120', 'var(--text-muted)', 1.2, '5 3'), line(pp, 'ma60', 'var(--gold)', 1.2), line(pp, 'ma20', 'var(--accent)', 1.3));
+    } else {
+      out.push(line(pp, 'ma120', 'var(--text-muted)', 1.2, '5 3'), line(pp, 'ma60', 'var(--gold)', 1.2), line(pp, 'ma20', 'var(--accent)', 1.3), line(pp, 'close', 'var(--text-primary)', 1.8));
+      out.push('<circle cx="' + x(end).toFixed(1) + '" cy="' + pp.y(close[end]).toFixed(1) + '" r="3" fill="var(--text-primary)"/>');
+    }
     // ② 거래대금(억)
     var pv = P[1], vals = A('val'), vmax = Math.max.apply(null, vals.filter(has).concat([1]));
     scale(pv, 0, vmax);
@@ -4707,15 +4731,32 @@
     // 마우스를 따라가는 세로선(툴팁은 tsBindChart가 붙인다)
     out.push('<line class="ts-cross" x1="0" x2="0" y1="' + TOP + '" y2="' + BOT + '" stroke="var(--text-secondary)" stroke-width="1" visibility="hidden"/>');
     out.push('<rect class="ts-hit" x="' + L + '" y="' + TOP + '" width="' + PW + '" height="' + (BOT - TOP) + '" fill="transparent"/>');
-    TS_CHART = { s: s, n: n, L: L, PW: PW, W: W, x: x };
-    return '<svg class="ts-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(name) + ' 최근 ' + n + '거래일 가격·볼린저밴드·거래대금·RSI·MACD 차트">' + out.join('') + '</svg>' +
-      '<div class="ts-legend"><span><i style="background:var(--text-primary)"></i>종가</span><span><i style="background:var(--accent)"></i>20일선</span>' +
+    TS_CHART = { s: s, n: n, L: L, PW: PW, W: W, x: x, ohlc: ohlc };
+    var seg = '<div class="ts-chart-bar"><span class="inv-seg" role="group" aria-label="가격 차트 모양">' +
+      '<button type="button" data-ct="line" aria-pressed="' + !candle + '">실선</button>' +
+      '<button type="button" data-ct="candle" aria-pressed="' + candle + '"' + (ohlc ? '' : ' disabled title="이 종목 차트에는 시가·고가·저가가 없습니다"') + '>봉</button></span>' +
+      (candle ? '<span>일봉 · 빨강 양봉(종가&gt;시가) · 파랑 음봉(종가&lt;시가)</span>' : '') + '</div>';
+    return seg + '<svg class="ts-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(name) + ' 최근 ' + n + '거래일 ' + (candle ? '일봉' : '종가') + '·볼린저밴드·거래대금·RSI·MACD 차트">' + out.join('') + '</svg>' +
+      '<div class="ts-legend">' + (candle ? '<span><i class="cdl" style="background:var(--up)"></i>양봉</span><span><i class="cdl" style="background:var(--down)"></i>음봉</span>'
+        : '<span><i style="background:var(--text-primary)"></i>종가</span>') + '<span><i style="background:var(--accent)"></i>20일선</span>' +
       '<span><i style="background:var(--gold)"></i>60일선</span><span><i class="dash"></i>120일선</span><span><i class="band"></i>볼린저밴드(20, 2σ)</span>' +
       '<span><i style="background:var(--p-for)"></i>RSI</span><span><i style="background:var(--idx-kospi)"></i>MACD</span><span><i style="background:var(--idx-kosdaq)"></i>시그널</span></div>';
   }
   function tsBindChart() {
     var svg = document.querySelector('#tsDetail svg.ts-chart');
     if (!svg || !TS_CHART) return;
+    document.querySelectorAll('#tsDetail .ts-chart-bar button[data-ct]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.disabled || b.getAttribute('aria-pressed') === 'true') return;
+        TS_CHART_TYPE = b.getAttribute('data-ct');
+        try { localStorage.setItem('themeRadar.tsChartType', TS_CHART_TYPE); } catch (e) { /* 저장 못 해도 이번 화면은 바뀐다 */ }
+        var y = window.scrollY;
+        tsRenderDetail();
+        window.scrollTo(0, y);
+        var nb = document.querySelector('#tsDetail .ts-chart-bar button[data-ct="' + TS_CHART_TYPE + '"]');
+        if (nb) nb.focus({ preventScroll: true });
+      });
+    });
     var c = TS_CHART, s = c.s, cross = svg.querySelector('.ts-cross');
     function has(v) { return v !== null && v !== undefined; }
     function num(v, d) { return has(v) ? fmt(v, d || 0) : '—'; }
@@ -4725,7 +4766,9 @@
       if (i < 0 || i >= c.n) { cross.setAttribute('visibility', 'hidden'); hideTip(); return; }
       var X = c.x(i).toFixed(1);
       cross.setAttribute('x1', X); cross.setAttribute('x2', X); cross.setAttribute('visibility', 'visible');
-      showTip(ev, '<b>' + s.dates[i] + '</b><br>종가 <span class="m">' + num(s.close[i]) + '</span> · 거래대금 <span class="m">' + num(s.val[i]) + '억</span>' +
+      showTip(ev, '<b>' + s.dates[i] + '</b><br>' +
+        (c.ohlc ? '시가 <span class="m">' + num(s.open[i]) + '</span> · 고가 <span class="m">' + num(s.high[i]) + '</span> · 저가 <span class="m">' + num(s.low[i]) + '</span><br>' : '') +
+        '종가 <span class="m">' + num(s.close[i]) + '</span> · 거래대금 <span class="m">' + num(s.val[i]) + '억</span>' +
         '<br>20일선 <span class="m">' + num(s.ma20[i]) + '</span> · 밴드 <span class="m">' + num(s.bbL[i]) + '~' + num(s.bbU[i]) + '</span>' +
         '<br>RSI <span class="m">' + num(s.rsi[i], 1) + '</span> · MACD <span class="m">' + num(s.macd[i], 1) + '</span> / 시그널 <span class="m">' + num(s.signal[i], 1) + '</span>');
     });

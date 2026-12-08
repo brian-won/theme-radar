@@ -14,7 +14,9 @@
 사용법:
   python scripts/tech_check.py              # thesis_targets.json의 가장 최근 날짜 대상
   python scripts/tech_check.py 2026-11-23   # 그 날짜 대상(그날까지의 데이터로 계산)
-출력: data/tech_checks.json {"history": {날짜: {종목: {...}}}, "series": {종목: 최근 120거래일 종가·이평선(가장 최근 계산분)}}
+  python scripts/tech_check.py --refresh-series   # history는 두고 series에 있는 모든 종목의 차트 시세만 다시 받음
+                                                  # (차트 형식이 바뀌었을 때 한 번 — 예: 2026-12-08 봉차트용 시가·고가·저가 추가)
+출력: data/tech_checks.json {"history": {날짜: {종목: {...}}}, "series": {종목: 최근 120거래일 시가·고가·저가·종가·이평선(가장 최근 계산분)}}
 (환경변수 KIS_APP_KEY, KIS_APP_SECRET 필요)
 """
 import argparse
@@ -167,7 +169,7 @@ def rsi_series(vals, n=14):
 
 
 def series(ohlcv: dict, asof: str) -> dict:
-    """화면 차트용 최근 SERIES_DAYS 거래일: 종가·거래대금(억)·이평선·볼린저(20, 2σ)·RSI(14)·MACD(12,26,9).
+    """화면 차트용 최근 SERIES_DAYS 거래일: 시가·고가·저가·종가(봉차트, 2026-12-08)·거래대금(억)·이평선·볼린저(20, 2σ)·RSI(14)·MACD(12,26,9).
     지표는 전체 이력으로 계산한 뒤 잘라서, 차트 왼쪽 끝 값도 정확하다."""
     days = sorted(d for d in ohlcv if d <= asof)
     c = [ohlcv[d]["c"] for d in days]
@@ -190,6 +192,9 @@ def series(ohlcv: dict, asof: str) -> dict:
     rs = rsi_series(c)
     return {
         "dates": keep, "close": c[off:],
+        "open": [ohlcv[d]["o"] for d in keep],
+        "high": [ohlcv[d]["h"] for d in keep],
+        "low": [ohlcv[d]["l"] for d in keep],
         "prevClose": c[off - 1] if off > 0 else None,
         "val": [ohlcv[d]["val"] for d in keep],
         "ma20": [ma_at(i, 20) for i in idx],
@@ -204,11 +209,44 @@ def series(ohlcv: dict, asof: str) -> dict:
     }
 
 
+def save(history: dict, ser: dict):
+    out = {
+        "_note": "종목 분석 › 기술적 분석. scripts/tech_check.py가 그날 대상 종목만 계산(KIS KRX+NXT 통합 수정주가 일봉, 수급은 KRX 투자자 매매동향). 규칙은 skills/theme-thesis/SKILL.md",
+        "history": dict(sorted(history.items())),
+        "series": dict(sorted(ser.items())),
+    }
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def refresh_series(targets: dict):
+    """series에 있는 종목마다 그 종목 차트의 마지막 날짜까지 일봉을 다시 받아 series만 새로 만든다(history는 그대로)."""
+    data = json.loads(OUT.read_text(encoding="utf-8"))
+    history, ser = data.get("history", {}), data.get("series", {})
+    kis, fails = KisClient(), []
+    for n in sorted(ser):
+        tk = (targets.get("tickers", {}).get(n) or {}).get("ticker")
+        if not tk:
+            fails.append(f"{n}(종목코드 없음)")
+            continue
+        asof = ser[n]["dates"][-1]
+        try:
+            ser[n] = series(fetch_ohlcv(kis, tk, asof), asof)
+        except Exception as e:  # 한 종목 실패가 전체를 막지 않게
+            fails.append(f"{n}({e})")
+            continue
+        print(f"  {n:<10} {asof}까지 {len(ser[n]['dates'])}거래일")
+    save(history, ser)
+    print(f"저장: {OUT} — series {len(ser)}종목 다시 받음" + (f" / 실패 {fails}" if fails else ""))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("date", nargs="?", help="기준일 YYYY-MM-DD (생략 시 thesis_targets.json의 가장 최근 날짜)")
+    ap.add_argument("--refresh-series", action="store_true", help="series의 모든 종목 차트 시세만 각자 마지막 날짜 기준으로 다시 받음")
     args = ap.parse_args()
     targets = json.loads(TARGETS.read_text(encoding="utf-8"))
+    if args.refresh_series:
+        return refresh_series(targets)
     hist = targets["history"]
     d = args.date or max(hist)
     if d not in hist:
@@ -243,12 +281,7 @@ def main():
         print(f"  {n:<10} 종가 {res['close']:>10,.0f} {res['align']} RSI {res['rsi']} "
               f"거래량 {res['volRatio']}배 52주고가 {res['fromHi52']:+.1f}% · " + ", ".join(t[0] for t in res["tags"]))
     history[d] = day_out
-    out = {
-        "_note": "종목 분석 › 기술적 분석. scripts/tech_check.py가 그날 대상 종목만 계산(KIS KRX+NXT 통합 수정주가 일봉, 수급은 KRX 투자자 매매동향). 규칙은 skills/theme-thesis/SKILL.md",
-        "history": dict(sorted(history.items())),
-        "series": dict(sorted(ser.items())),
-    }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    save(history, ser)
     print(f"저장: {OUT} — {d} {len(day_out)}종목" + (f" / 실패 {fails}" if fails else ""))
 
 
