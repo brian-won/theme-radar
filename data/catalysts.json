@@ -1,6 +1,6 @@
 {
   "_note": "캘린더 탭 이벤트 원본. 형식·갱신 규칙은 skills/catalyst-calendar/SKILL.md. date/time은 현지 날짜·시각(tz: ET=미국 동부, KST, CET, JST, PT). 한국 시간(kst)은 build_dashboard.py가 계산해 넣으므로 여기 적지 않는다. metrics[].actual은 발표 전 null, 발표 후 값을 채운다. stars(1~3)는 시장 가격 영향 순 중요도(Claude 1차 판단). 사용자가 바꾼 등급은 starRules[series]에 저장하고 같은 series의 이후 이벤트에도 적용한다.",
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "macroMonths": [
     "2026-11",
     "2026-12"
@@ -708,6 +708,32 @@
         },
         "checkedOn": "2026-12-04"
       }
+    },
+    {
+      "id": "2026-12-09-lges-restart",
+      "date": "2026-12-09",
+      "time": null,
+      "tz": "KST",
+      "kind": "theme",
+      "country": "KR",
+      "stars": 1,
+      "series": "lges-restart",
+      "confirmed": false,
+      "title": "LG에너지솔루션 남은 공장(중국 난징 2공장·인도네시아 HLI그린파워) 재가동 예정",
+      "frames": [
+        "2차전지/전력저장장치(ESS)"
+      ],
+      "stocks": [
+        "LG에너지솔루션"
+      ],
+      "note": "12/08 2위 2차전지 재료. 랜섬웨어 추정 사이버 공격으로 멈췄던 공장 대부분이 재가동됐고, 남은 두 곳은 9일 재가동 예정이라는 보도가 나왔다. 회사 공식 공지는 확인하지 못했다.",
+      "source": {
+        "label": "이투데이",
+        "url": "https://www.etoday.co.kr/news/view/2658330"
+      },
+      "addedOn": "2026-12-08",
+      "addedFrom": "2026-12-08 스크리닝 2위 2차전지/전력저장장치(ESS)",
+      "result": null
     }
   ]
 }

@@ -862,6 +862,10 @@
    "ticker": "488280",
    "market": "KOSDAQ"
   },
+  "에스피소프트": {
+   "ticker": "443670",
+   "market": "KOSDAQ"
+  },
   "에스피지": {
    "ticker": "058610",
    "market": "KOSDAQ"
@@ -990,6 +994,10 @@
    "ticker": "030530",
    "market": "KOSDAQ"
   },
+  "윈스테크넷": {
+   "ticker": "136540",
+   "market": "KOSDAQ"
+  },
   "유진로봇": {
    "ticker": "056080",
    "market": "KOSDAQ"
@@ -1101,6 +1109,10 @@
   "카카오": {
    "ticker": "035720",
    "market": "KOSPI"
+  },
+  "카페24": {
+   "ticker": "042000",
+   "market": "KOSDAQ"
   },
   "케이뱅크": {
    "ticker": "279570",
@@ -23709,6 +23721,126 @@
       }
      ],
      "tiedOut": []
+    }
+   ]
+  },
+  "2026-12-08": {
+   "from": "2026-11-04",
+   "to": "2026-12-08",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "보안주(정보)",
+     "stocksToday": 5,
+     "top": [
+      {
+       "rank": 1,
+       "name": "안랩",
+       "count": 5,
+       "sumValue": 20091,
+       "avgChange": 11.26,
+       "todayChange": 3.27,
+       "todayValue": 1349
+      },
+      {
+       "rank": 2,
+       "name": "삼성에스디에스",
+       "count": 2,
+       "sumValue": 11494,
+       "avgChange": 9.52,
+       "todayChange": 7.06,
+       "todayValue": 5375
+      },
+      {
+       "rank": 3,
+       "name": "윈스테크넷",
+       "count": 2,
+       "sumValue": 1552,
+       "avgChange": 19.93,
+       "todayChange": 9.88,
+       "todayValue": 1025
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "2차전지/전력저장장치(ESS)",
+     "stocksToday": 8,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성SDI",
+       "count": 2,
+       "sumValue": 16898,
+       "avgChange": 9.8,
+       "todayChange": 7.02,
+       "todayValue": 3741
+      },
+      {
+       "rank": 2,
+       "name": "LG에너지솔루션",
+       "count": 2,
+       "sumValue": 6724,
+       "avgChange": 6.69,
+       "todayChange": 7.45,
+       "todayValue": 1675
+      },
+      {
+       "rank": 3,
+       "name": "포스코퓨처엠",
+       "count": 2,
+       "sumValue": 2840,
+       "avgChange": 9.72,
+       "todayChange": 8.7,
+       "todayValue": 987
+      }
+     ],
+     "tiedOut": [
+      "에코프로",
+      "엘앤에프",
+      "에코프로비엠",
+      "LG화학"
+     ]
+    },
+    {
+     "rank": 3,
+     "theme": "AI 소프트웨어/플랫폼",
+     "stocksToday": 5,
+     "top": [
+      {
+       "rank": 1,
+       "name": "에스피소프트",
+       "count": 1,
+       "sumValue": 3411,
+       "avgChange": 29.95,
+       "todayChange": 29.95,
+       "todayValue": 3411
+      },
+      {
+       "rank": 2,
+       "name": "카페24",
+       "count": 1,
+       "sumValue": 1515,
+       "avgChange": 29.77,
+       "todayChange": 29.77,
+       "todayValue": 1515
+      },
+      {
+       "rank": 3,
+       "name": "셀바스AI",
+       "count": 1,
+       "sumValue": 1288,
+       "avgChange": 15.21,
+       "todayChange": 15.21,
+       "todayValue": 1288
+      }
+     ],
+     "tiedOut": [
+      "솔트룩스",
+      "한컴"
+     ]
     }
    ]
   }
