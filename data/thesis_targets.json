@@ -1294,6 +1294,14 @@
    "ticker": "015760",
    "market": "KOSPI"
   },
+  "한국전자인증": {
+   "ticker": "041460",
+   "market": "KOSDAQ"
+  },
+  "한국정보통신": {
+   "ticker": "025770",
+   "market": "KOSDAQ"
+  },
   "한국콜마": {
    "ticker": "161890",
    "market": "KOSPI"
@@ -23840,6 +23848,124 @@
      "tiedOut": [
       "솔트룩스",
       "한컴"
+     ]
+    }
+   ]
+  },
+  "2026-12-09": {
+   "from": "2026-11-05",
+   "to": "2026-12-09",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "로봇",
+     "stocksToday": 10,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼현",
+       "count": 6,
+       "sumValue": 12236,
+       "avgChange": 10.3,
+       "todayChange": 9.49,
+       "todayValue": 2601
+      },
+      {
+       "rank": 2,
+       "name": "빅웨이브로보틱스",
+       "count": 5,
+       "sumValue": 5519,
+       "avgChange": 13.09,
+       "todayChange": 4.27,
+       "todayValue": 2326
+      },
+      {
+       "rank": 3,
+       "name": "현대모비스",
+       "count": 3,
+       "sumValue": 8109,
+       "avgChange": 8.35,
+       "todayChange": 9.71,
+       "todayValue": 4459
+      }
+     ],
+     "tiedOut": [
+      "원익홀딩스",
+      "에이엘로봇",
+      "클로봇"
+     ]
+    },
+    {
+     "rank": 2,
+     "theme": "제약/바이오",
+     "stocksToday": 3,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성바이오로직스",
+       "count": 2,
+       "sumValue": 2387,
+       "avgChange": 4.52,
+       "todayChange": 4.47,
+       "todayValue": 1238
+      },
+      {
+       "rank": 2,
+       "name": "코오롱티슈진",
+       "count": 1,
+       "sumValue": 1844,
+       "avgChange": 16.72,
+       "todayChange": 16.72,
+       "todayValue": 1844
+      },
+      {
+       "rank": 3,
+       "name": "현대약품",
+       "count": 1,
+       "sumValue": 1680,
+       "avgChange": 29.92,
+       "todayChange": 29.92,
+       "todayValue": 1680
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "보안주(정보)",
+     "stocksToday": 4,
+     "top": [
+      {
+       "rank": 1,
+       "name": "한국전자인증",
+       "count": 3,
+       "sumValue": 2838,
+       "avgChange": 20.12,
+       "todayChange": 15.45,
+       "todayValue": 1371
+      },
+      {
+       "rank": 2,
+       "name": "한국정보통신",
+       "count": 2,
+       "sumValue": 1302,
+       "avgChange": 12.72,
+       "todayChange": 6.47,
+       "todayValue": 788
+      },
+      {
+       "rank": 3,
+       "name": "에스투더블유",
+       "count": 1,
+       "sumValue": 1038,
+       "avgChange": 23.59,
+       "todayChange": 23.59,
+       "todayValue": 1038
+      }
+     ],
+     "tiedOut": [
+      "인스피언"
      ]
     }
    ]
