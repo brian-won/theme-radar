@@ -23969,6 +23969,120 @@
      ]
     }
    ]
+  },
+  "2026-12-10": {
+   "from": "2026-11-06",
+   "to": "2026-12-10",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "로봇",
+     "stocksToday": 9,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼현",
+       "count": 7,
+       "sumValue": 20277,
+       "avgChange": 12.3,
+       "todayChange": 24.25,
+       "todayValue": 8041
+      },
+      {
+       "rank": 2,
+       "name": "레인보우로보틱스",
+       "count": 6,
+       "sumValue": 17114,
+       "avgChange": 11.58,
+       "todayChange": 4.91,
+       "todayValue": 3689
+      },
+      {
+       "rank": 3,
+       "name": "에스피지",
+       "count": 6,
+       "sumValue": 8132,
+       "avgChange": 9.55,
+       "todayChange": 7.91,
+       "todayValue": 2852
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "보안주(정보)",
+     "stocksToday": 10,
+     "top": [
+      {
+       "rank": 1,
+       "name": "안랩",
+       "count": 6,
+       "sumValue": 22189,
+       "avgChange": 11.12,
+       "todayChange": 10.45,
+       "todayValue": 2098
+      },
+      {
+       "rank": 2,
+       "name": "지니언스",
+       "count": 6,
+       "sumValue": 19864,
+       "avgChange": 16.95,
+       "todayChange": 8.22,
+       "todayValue": 4401
+      },
+      {
+       "rank": 3,
+       "name": "엑스게이트",
+       "count": 5,
+       "sumValue": 14188,
+       "avgChange": 8.92,
+       "todayChange": 5.62,
+       "todayValue": 901
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 5,
+     "top": [
+      {
+       "rank": 1,
+       "name": "이수페타시스",
+       "count": 12,
+       "sumValue": 19286,
+       "avgChange": 7.14,
+       "todayChange": 3.24,
+       "todayValue": 1202
+      },
+      {
+       "rank": 2,
+       "name": "티엘비",
+       "count": 11,
+       "sumValue": 11441,
+       "avgChange": 8.5,
+       "todayChange": 3.54,
+       "todayValue": 1351
+      },
+      {
+       "rank": 3,
+       "name": "코리아써키트",
+       "count": 9,
+       "sumValue": 16562,
+       "avgChange": 8.52,
+       "todayChange": 6.83,
+       "todayValue": 800
+      }
+     ],
+     "tiedOut": [
+      "대덕전자"
+     ]
+    }
+   ]
   }
  }
 }

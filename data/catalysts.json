@@ -1,6 +1,6 @@
 {
   "_note": "캘린더 탭 이벤트 원본. 형식·갱신 규칙은 skills/catalyst-calendar/SKILL.md. date/time은 현지 날짜·시각(tz: ET=미국 동부, KST, CET, JST, PT). 한국 시간(kst)은 build_dashboard.py가 계산해 넣으므로 여기 적지 않는다. metrics[].actual은 발표 전 null, 발표 후 값을 채운다. stars(1~3)는 시장 가격 영향 순 중요도(Claude 1차 판단). 사용자가 바꾼 등급은 starRules[series]에 저장하고 같은 series의 이후 이벤트에도 적용한다.",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "macroMonths": [
     "2026-11",
     "2026-12"
@@ -283,8 +283,8 @@
           "label": "기준금리(상단)",
           "unit": "%",
           "forecast": null,
-          "previous": null,
-          "actual": null
+          "previous": 4.0,
+          "actual": 4.25
         }
       ],
       "note": "결정 30분 뒤 의장 기자회견. 회의 날짜는 연준 공식 달력, 발표 시각은 보조 출처 기준.",
@@ -294,7 +294,14 @@
       },
       "addedOn": "2026-11-24",
       "addedFrom": "월간 매크로",
-      "result": null
+      "result": {
+        "summary": "연준이 기준금리를 0.25%p 올려 목표 범위를 4.00~4.25%로 정했다(12-0 만장일치, 올해 두 번째 인상). 워시 의장은 인플레이션이 여전히 높다고 했고, 점도표는 2027년 두 차례 추가 인상을 시사했다.",
+        "source": {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html"
+        },
+        "checkedOn": "2026-12-10"
+      }
     },
     {
       "id": "2026-12-10-us-cpi-nov",
@@ -311,16 +318,16 @@
         {
           "label": "CPI 전년비",
           "unit": "%",
-          "forecast": null,
+          "forecast": 3.7,
           "previous": null,
-          "actual": null
+          "actual": 3.7
         },
         {
           "label": "근원 CPI 전년비",
           "unit": "%",
           "forecast": null,
           "previous": null,
-          "actual": null
+          "actual": 2.9
         }
       ],
       "source": {
@@ -329,7 +336,14 @@
       },
       "addedOn": "2026-11-24",
       "addedFrom": "월간 매크로",
-      "result": null
+      "result": {
+        "summary": "11월 CPI는 전월 대비 0.1% 내려 전년 대비 3.7%로 예상과 같았다. 근원 CPI는 전월 대비 0.2%, 전년 대비 2.9%로 1년여 만에 가장 높았지만 지난해 11월 낮은 기저 영향이 컸다는 분석이다.",
+        "source": {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
+        },
+        "checkedOn": "2026-12-10"
+      }
     },
     {
       "id": "2026-12-10-kr-expiry",
@@ -761,6 +775,64 @@
       },
       "addedOn": "2026-12-09",
       "addedFrom": "2026-12-09 스크리닝 3위 보안주(정보)",
+      "result": null
+    },
+    {
+      "id": "2026-12-29-cn-robot-export-control",
+      "date": "2026-12-29",
+      "time": null,
+      "tz": "CST",
+      "kind": "theme",
+      "country": "CN",
+      "stars": 2,
+      "series": "cn-robot-export-control",
+      "confirmed": true,
+      "title": "중국 다리형 로봇·고토크 관절 수출통제 시행",
+      "frames": [
+        "로봇"
+      ],
+      "stocks": [
+        "레인보우로보틱스",
+        "에스피지",
+        "한라캐스트",
+        "한국피아이엠",
+        "씨메스로보틱스",
+        "나무가",
+        "KH바텍"
+      ],
+      "note": "12/10 1위 로봇 재료. 중국 상무부·해관총서가 11/30 발표한 조치(공고 제63호)로 다리형 로봇·통합 관절·관련 소프트웨어·기술 수출에 허가가 필요해진다. 탈중국 로봇 공급망 수혜 기대에 국산 감속기·액추에이터·부품주가 올랐다.",
+      "source": {
+        "label": "TechNode",
+        "url": "https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/"
+      },
+      "addedOn": "2026-12-10",
+      "addedFrom": "2026-12-10 스크리닝 1위 로봇",
+      "result": null
+    },
+    {
+      "id": "2026-12-11-kr-index-rebalance",
+      "date": "2026-12-11",
+      "time": null,
+      "tz": "KST",
+      "kind": "theme",
+      "country": "KR",
+      "stars": 1,
+      "series": "kr-index-rebalance",
+      "confirmed": false,
+      "title": "코스피200·코스닥150 정기변경 반영",
+      "frames": [
+        "반도체 기판(FC-BGA/PCB/MLB 등)"
+      ],
+      "stocks": [
+        "티엘비"
+      ],
+      "note": "12/10 3위 반도체 기판 재료. 티엘비가 11일부터 코스닥150에 새로 편입돼 기관 매수세가 들어왔다는 보도(같은 날 대한광통신·GST·스피어도 편입). 정기변경은 동시만기 다음 거래일 반영.",
+      "source": {
+        "label": "12/10 국내 증시 보도 종합",
+        "url": "https://search.daum.net/search?w=news&q=%EC%BD%94%EC%8A%A4%EB%8B%A5150+%EC%A0%95%EA%B8%B0%EB%B3%80%EA%B2%BD+%ED%8B%B0%EC%97%98%EB%B9%84"
+      },
+      "addedOn": "2026-12-10",
+      "addedFrom": "2026-12-10 스크리닝 3위 반도체 기판",
       "result": null
     }
   ]
