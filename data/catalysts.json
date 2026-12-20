@@ -1,6 +1,6 @@
 {
   "_note": "캘린더 탭 이벤트 원본. 형식·갱신 규칙은 skills/catalyst-calendar/SKILL.md. date/time은 현지 날짜·시각(tz: ET=미국 동부, KST, CET, JST, PT). 한국 시간(kst)은 build_dashboard.py가 계산해 넣으므로 여기 적지 않는다. metrics[].actual은 발표 전 null, 발표 후 값을 채운다. stars(1~3)는 시장 가격 영향 순 중요도(Claude 1차 판단). 사용자가 바꾼 등급은 starRules[series]에 저장하고 같은 series의 이후 이벤트에도 적용한다.",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-20",
   "macroMonths": [
     "2026-11",
     "2026-12"
@@ -376,9 +376,9 @@
         {
           "label": "PPI 전년비",
           "unit": "%",
-          "forecast": null,
-          "previous": null,
-          "actual": null
+          "forecast": 6.0,
+          "previous": 6.3,
+          "actual": 5.7
         }
       ],
       "source": {
@@ -387,7 +387,14 @@
       },
       "addedOn": "2026-11-24",
       "addedFrom": "월간 매크로",
-      "result": null
+      "result": {
+        "summary": "11월 PPI는 전년비 5.7%로 10월(6.3%)보다 둔화해 예상(6.0%)을 밑돌았다. 에너지 가격 하락으로 전월비는 −0.1%였지만 근원 PPI는 전월비 0.4% 올랐다.",
+        "source": {
+          "label": "MTN",
+          "url": "https://news.mtn.co.kr/article/2026121605570747239"
+        },
+        "checkedOn": "2026-12-20"
+      }
     },
     {
       "id": "2026-12-16-us-retail-nov",
@@ -404,9 +411,9 @@
         {
           "label": "소매판매 전월비",
           "unit": "%",
-          "forecast": null,
-          "previous": null,
-          "actual": null
+          "forecast": 0.0,
+          "previous": 0.3,
+          "actual": 0.0
         }
       ],
       "source": {
@@ -415,7 +422,14 @@
       },
       "addedOn": "2026-11-24",
       "addedFrom": "월간 매크로",
-      "result": null
+      "result": {
+        "summary": "11월 소매판매는 전월비 보합(0.0%)으로 예상과 같았다. 휘발유 가격 하락으로 주유소 매출이 5.3% 줄었지만 13개 업종 중 10개가 늘었고, 10월은 0.3%로 상향 수정됐다.",
+        "source": {
+          "label": "SBS Biz",
+          "url": "https://biz.sbs.co.kr/amp/article/20000353289"
+        },
+        "checkedOn": "2026-12-20"
+      }
     },
     {
       "id": "2026-12-17-eu-ecb",
@@ -432,9 +446,9 @@
         {
           "label": "예금금리",
           "unit": "%",
-          "forecast": null,
-          "previous": null,
-          "actual": null
+          "forecast": 2.75,
+          "previous": 2.5,
+          "actual": 2.75
         }
       ],
       "source": {
@@ -443,7 +457,14 @@
       },
       "addedOn": "2026-11-24",
       "addedFrom": "월간 매크로",
-      "result": null
+      "result": {
+        "summary": "ECB가 예금금리를 2.50%에서 2.75%로 0.25%p 올렸다(예상 부합, 올해 세 번째 인상). 에너지 가격 상승의 물가 전이를 막기 위한 결정이며, 라가르드 총재는 추가 인상을 확답하지 않았다.",
+        "source": {
+          "label": "Newsquawk",
+          "url": "https://www.newsquawk.com/headlines/european-ecb-deposit-rate-275-vs-exp-275-prev-250"
+        },
+        "checkedOn": "2026-12-20"
+      }
     },
     {
       "id": "2026-12-17-us-micron",
@@ -466,15 +487,15 @@
           "label": "매출",
           "unit": "억 달러",
           "forecast": null,
-          "previous": null,
-          "actual": null
+          "previous": 542.29,
+          "actual": 636.13
         },
         {
           "label": "EPS(조정)",
           "unit": "달러",
-          "forecast": null,
+          "forecast": 38.34,
           "previous": null,
-          "actual": null
+          "actual": 39.93
         }
       ],
       "note": "실적 콜 시각은 산악시간(MT) 14:30 발표를 동부시간으로 바꾼 값. 반도체 큰 틀(기판·장비)이 최근 1~3위에 자주 들어 함께 넣었다.",
@@ -484,7 +505,14 @@
       },
       "addedOn": "2026-11-24",
       "addedFrom": "월간 매크로",
-      "result": null
+      "result": {
+        "summary": "회계 1분기 매출 636억1300만 달러(전분기 대비 +17%), 조정 EPS 39.93달러로 예상(38.34달러)을 웃돈 사상 최대 실적이었다. 2분기 매출 가이던스 680억 달러를 제시했지만 메모리 고점론에 시간외 주가는 6% 가까이 내렸다.",
+        "source": {
+          "label": "MTN",
+          "url": "https://news.mtn.co.kr/article/2026121807370188943"
+        },
+        "checkedOn": "2026-12-20"
+      }
     },
     {
       "id": "2026-12-18-jp-boj",
@@ -503,7 +531,7 @@
           "unit": "%",
           "forecast": null,
           "previous": "1.25",
-          "actual": null
+          "actual": 1.5
         }
       ],
       "note": "여러 보도가 같은 날짜를 전하지만 일본은행 공식 표는 확인하지 못했다. 12월 인상 전망이 우세하다는 보도가 있다.",
@@ -513,7 +541,14 @@
       },
       "addedOn": "2026-11-24",
       "addedFrom": "월간 매크로",
-      "result": null
+      "result": {
+        "summary": "일본은행이 정책금리를 1.25%에서 1.5%로 0.25%p 올려 약 31년 만의 최고 수준이 됐다(7대 2 찬성, 올해 세 번째 인상). 우에다 총재가 다음 인상 시점을 밝히지 않자 달러/엔은 161엔 위로 올랐다.",
+        "source": {
+          "label": "SBS Biz",
+          "url": "https://biz.sbs.co.kr/amp/article/20000353706"
+        },
+        "checkedOn": "2026-12-20"
+      }
     },
     {
       "id": "2026-12-18-us-quad-witching",
@@ -671,7 +706,13 @@
         "KH바텍",
         "삼성전자",
         "이랜시스",
-        "인탑스"
+        "인탑스",
+        "한국피아이엠",
+        "브릴스",
+        "솔트룩스",
+        "하이젠알앤엠",
+        "뉴로메카",
+        "네오오토"
       ],
       "note": "11/23 로봇 1위 재료: 삼성전자가 CES에서 휴머노이드 로봇 사업 청사진을 공개할 수 있다는 기대. 삼성의 2027 발표 행사 일정은 아직 공개되지 않았다. 11/30 삼성전자가 CES 2027에서 자체 휴머노이드(HR·HE)를 처음 공개하기로 확정했다는 보도가 나왔다.",
       "source": {
@@ -679,7 +720,7 @@
         "url": "https://www.ces.tech/"
       },
       "addedOn": "2026-11-24",
-      "addedFrom": "2026-11-23 스크리닝 1위 로봇 · 2026-11-24 스크리닝 2위 로봇(삼성전자 CES 2027 휴머노이드 첫 공개 보도, 삼성 공식 확정 전) · 2026-11-30 스크리닝 2위 로봇(삼성 CES 2027 휴머노이드 공개 확정 보도) · 2026-12-09 스크리닝 1위 로봇(삼성 휴머노이드 부품 공급망·CES 2027 피지컬 AI 기대)",
+      "addedFrom": "2026-11-23 스크리닝 1위 로봇 · 2026-11-24 스크리닝 2위 로봇(삼성전자 CES 2027 휴머노이드 첫 공개 보도, 삼성 공식 확정 전) · 2026-11-30 스크리닝 2위 로봇(삼성 CES 2027 휴머노이드 공개 확정 보도) · 2026-12-09 스크리닝 1위 로봇(삼성 휴머노이드 부품 공급망·CES 2027 피지컬 AI 기대) · 2026-12-11 스크리닝 2위 로봇",
       "result": null
     },
     {

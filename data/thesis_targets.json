@@ -150,6 +150,10 @@
    "ticker": "035420",
    "market": "KOSPI"
   },
+  "NHN KCP": {
+   "ticker": "060250",
+   "market": "KOSDAQ"
+  },
   "OCI홀딩스": {
    "ticker": "010060",
    "market": "KOSPI"
@@ -1126,6 +1130,10 @@
    "ticker": "274090",
    "market": "KOSDAQ"
   },
+  "코나아이": {
+   "ticker": "052400",
+   "market": "KOSDAQ GLOBAL"
+  },
   "코데즈컴바인": {
    "ticker": "047770",
    "market": "KOSDAQ"
@@ -1152,6 +1160,10 @@
   },
   "코칩": {
    "ticker": "126730",
+   "market": "KOSDAQ"
+  },
+  "쿠콘": {
+   "ticker": "294570",
    "market": "KOSDAQ"
   },
   "쿼드메디슨": {
@@ -1306,6 +1318,10 @@
    "ticker": "161890",
    "market": "KOSPI"
   },
+  "한국피아이엠": {
+   "ticker": "448900",
+   "market": "KOSDAQ"
+  },
   "한국항공우주": {
    "ticker": "047810",
    "market": "KOSPI"
@@ -1313,6 +1329,10 @@
   "한국화장품제조": {
    "ticker": "003350",
    "market": "KOSPI"
+  },
+  "한라캐스트": {
+   "ticker": "125490",
+   "market": "KOSDAQ"
   },
   "한미반도체": {
    "ticker": "042700",
@@ -1465,6 +1485,10 @@
   "화신": {
    "ticker": "010690",
    "market": "KOSPI"
+  },
+  "화신정공": {
+   "ticker": "126640",
+   "market": "KOSDAQ"
   },
   "효성중공업": {
    "ticker": "298040",
@@ -24081,6 +24105,611 @@
      "tiedOut": [
       "대덕전자"
      ]
+    }
+   ]
+  },
+  "2026-12-11": {
+   "from": "2026-11-09",
+   "to": "2026-12-11",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "신규상장(IPO)",
+     "stocksToday": 1,
+     "top": [
+      {
+       "rank": 1,
+       "name": "엔키화이트햇",
+       "count": 1,
+       "sumValue": 13078,
+       "avgChange": 239.39,
+       "todayChange": 239.39,
+       "todayValue": 13078
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "로봇",
+     "stocksToday": 8,
+     "top": [
+      {
+       "rank": 1,
+       "name": "빅웨이브로보틱스",
+       "count": 6,
+       "sumValue": 7838,
+       "avgChange": 12.25,
+       "todayChange": 8.05,
+       "todayValue": 2319
+      },
+      {
+       "rank": 2,
+       "name": "로보티즈",
+       "count": 5,
+       "sumValue": 11184,
+       "avgChange": 9.29,
+       "todayChange": 2.66,
+       "todayValue": 1279
+      },
+      {
+       "rank": 3,
+       "name": "한국피아이엠",
+       "count": 2,
+       "sumValue": 3456,
+       "avgChange": 19.16,
+       "todayChange": 19.21,
+       "todayValue": 1360
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "자동차 대표주/자동차부품",
+     "stocksToday": 2,
+     "top": [
+      {
+       "rank": 1,
+       "name": "한라캐스트",
+       "count": 1,
+       "sumValue": 1780,
+       "avgChange": 2.41,
+       "todayChange": 2.41,
+       "todayValue": 1780
+      },
+      {
+       "rank": 2,
+       "name": "화신정공",
+       "count": 1,
+       "sumValue": 824,
+       "avgChange": 19.57,
+       "todayChange": 19.57,
+       "todayValue": 824
+      }
+     ],
+     "tiedOut": []
+    }
+   ]
+  },
+  "2026-12-14": {
+   "from": "2026-11-10",
+   "to": "2026-12-14",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "보안주(정보)",
+     "stocksToday": 10,
+     "top": [
+      {
+       "rank": 1,
+       "name": "안랩",
+       "count": 7,
+       "sumValue": 25251,
+       "avgChange": 12.95,
+       "todayChange": 23.95,
+       "todayValue": 3062
+      },
+      {
+       "rank": 2,
+       "name": "지니언스",
+       "count": 7,
+       "sumValue": 21598,
+       "avgChange": 15.81,
+       "todayChange": 8.96,
+       "todayValue": 1734
+      },
+      {
+       "rank": 3,
+       "name": "엑스게이트",
+       "count": 6,
+       "sumValue": 15642,
+       "avgChange": 8.99,
+       "todayChange": 9.34,
+       "todayValue": 1454
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "제약/바이오",
+     "stocksToday": 5,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성바이오로직스",
+       "count": 3,
+       "sumValue": 3278,
+       "avgChange": 4.69,
+       "todayChange": 5.04,
+       "todayValue": 891
+      },
+      {
+       "rank": 2,
+       "name": "셀트리온",
+       "count": 2,
+       "sumValue": 3593,
+       "avgChange": 3.5,
+       "todayChange": 4.14,
+       "todayValue": 1282
+      },
+      {
+       "rank": 3,
+       "name": "알테오젠",
+       "count": 2,
+       "sumValue": 3398,
+       "avgChange": 6.25,
+       "todayChange": 8.42,
+       "todayValue": 858
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "2차전지/전력저장장치(ESS)",
+     "stocksToday": 3,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성SDI",
+       "count": 2,
+       "sumValue": 6359,
+       "avgChange": 6.93,
+       "todayChange": 6.84,
+       "todayValue": 2618
+      },
+      {
+       "rank": 2,
+       "name": "LG에너지솔루션",
+       "count": 2,
+       "sumValue": 2687,
+       "avgChange": 6.15,
+       "todayChange": 4.85,
+       "todayValue": 1012
+      },
+      {
+       "rank": 3,
+       "name": "LG화학",
+       "count": 2,
+       "sumValue": 1658,
+       "avgChange": 7.81,
+       "todayChange": 6.3,
+       "todayValue": 790
+      }
+     ],
+     "tiedOut": []
+    }
+   ]
+  },
+  "2026-12-15": {
+   "from": "2026-11-11",
+   "to": "2026-12-15",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "로봇",
+     "stocksToday": 6,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼현",
+       "count": 8,
+       "sumValue": 21624,
+       "avgChange": 11.36,
+       "todayChange": 4.76,
+       "todayValue": 1347
+      },
+      {
+       "rank": 2,
+       "name": "레인보우로보틱스",
+       "count": 7,
+       "sumValue": 18809,
+       "avgChange": 11.07,
+       "todayChange": 7.98,
+       "todayValue": 1695
+      },
+      {
+       "rank": 3,
+       "name": "에스피지",
+       "count": 7,
+       "sumValue": 9346,
+       "avgChange": 9.21,
+       "todayChange": 7.2,
+       "todayValue": 1214
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "보안주(정보)",
+     "stocksToday": 4,
+     "top": [
+      {
+       "rank": 1,
+       "name": "안랩",
+       "count": 8,
+       "sumValue": 27446,
+       "avgChange": 11.73,
+       "todayChange": 3.19,
+       "todayValue": 2195
+      },
+      {
+       "rank": 2,
+       "name": "삼성에스디에스",
+       "count": 4,
+       "sumValue": 18062,
+       "avgChange": 7.23,
+       "todayChange": 3.06,
+       "todayValue": 1599
+      },
+      {
+       "rank": 3,
+       "name": "아이씨티케이",
+       "count": 4,
+       "sumValue": 4376,
+       "avgChange": 13.01,
+       "todayChange": 7.35,
+       "todayValue": 651
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "정치 테마주",
+     "stocksToday": 4,
+     "top": [
+      {
+       "rank": 1,
+       "name": "코나아이",
+       "count": 1,
+       "sumValue": 1295,
+       "avgChange": 21.75,
+       "todayChange": 21.75,
+       "todayValue": 1295
+      },
+      {
+       "rank": 2,
+       "name": "쿠콘",
+       "count": 1,
+       "sumValue": 880,
+       "avgChange": 29.96,
+       "todayChange": 29.96,
+       "todayValue": 880
+      },
+      {
+       "rank": 3,
+       "name": "NHN KCP",
+       "count": 1,
+       "sumValue": 831,
+       "avgChange": 7.08,
+       "todayChange": 7.08,
+       "todayValue": 831
+      }
+     ],
+     "tiedOut": [
+      "갤럭시아머니트리"
+     ]
+    }
+   ]
+  },
+  "2026-12-16": {
+   "from": "2026-11-12",
+   "to": "2026-12-16",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 3,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성전기",
+       "count": 10,
+       "sumValue": 149533,
+       "avgChange": 6.24,
+       "todayChange": 4.07,
+       "todayValue": 6119
+      },
+      {
+       "rank": 2,
+       "name": "심텍",
+       "count": 7,
+       "sumValue": 13416,
+       "avgChange": 5.09,
+       "todayChange": 7.61,
+       "todayValue": 959
+      },
+      {
+       "rank": 3,
+       "name": "대덕전자",
+       "count": 7,
+       "sumValue": 7982,
+       "avgChange": 5.69,
+       "todayChange": 3.2,
+       "todayValue": 799
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "로봇",
+     "stocksToday": 3,
+     "top": [
+      {
+       "rank": 1,
+       "name": "빅웨이브로보틱스",
+       "count": 7,
+       "sumValue": 10437,
+       "avgChange": 11.47,
+       "todayChange": 6.83,
+       "todayValue": 2599
+      },
+      {
+       "rank": 2,
+       "name": "한라캐스트",
+       "count": 2,
+       "sumValue": 3076,
+       "avgChange": 12.97,
+       "todayChange": 2.41,
+       "todayValue": 909
+      },
+      {
+       "rank": 3,
+       "name": "브릴스",
+       "count": 2,
+       "sumValue": 1384,
+       "avgChange": 17.27,
+       "todayChange": 5.91,
+       "todayValue": 693
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "지주사/밸류업",
+     "stocksToday": 1,
+     "top": [
+      {
+       "rank": 1,
+       "name": "SK스퀘어",
+       "count": 1,
+       "sumValue": 4059,
+       "avgChange": 3.69,
+       "todayChange": 3.69,
+       "todayValue": 4059
+      }
+     ],
+     "tiedOut": []
+    }
+   ]
+  },
+  "2026-12-17": {
+   "from": "2026-11-13",
+   "to": "2026-12-17",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "반도체 관련주",
+     "stocksToday": 5,
+     "top": [
+      {
+       "rank": 1,
+       "name": "SK하이닉스",
+       "count": 7,
+       "sumValue": 460237,
+       "avgChange": 5.6,
+       "todayChange": 4.08,
+       "todayValue": 30360
+      },
+      {
+       "rank": 2,
+       "name": "두산",
+       "count": 1,
+       "sumValue": 722,
+       "avgChange": 7.72,
+       "todayChange": 7.72,
+       "todayValue": 722
+      },
+      {
+       "rank": 3,
+       "name": "엑시콘",
+       "count": 1,
+       "sumValue": 684,
+       "avgChange": 11.95,
+       "todayChange": 11.95,
+       "todayValue": 684
+      }
+     ],
+     "tiedOut": [
+      "와이씨",
+      "세미파이브"
+     ]
+    },
+    {
+     "rank": 2,
+     "theme": "보안주(정보)",
+     "stocksToday": 7,
+     "top": [
+      {
+       "rank": 1,
+       "name": "안랩",
+       "count": 9,
+       "sumValue": 31445,
+       "avgChange": 13.29,
+       "todayChange": 25.71,
+       "todayValue": 3999
+      },
+      {
+       "rank": 2,
+       "name": "지니언스",
+       "count": 7,
+       "sumValue": 21102,
+       "avgChange": 12.72,
+       "todayChange": 6.94,
+       "todayValue": 2039
+      },
+      {
+       "rank": 3,
+       "name": "한국정보통신",
+       "count": 5,
+       "sumValue": 5366,
+       "avgChange": 13.35,
+       "todayChange": 15.63,
+       "todayValue": 1325
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "stocksToday": 2,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성전기",
+       "count": 11,
+       "sumValue": 154262,
+       "avgChange": 5.96,
+       "todayChange": 3.17,
+       "todayValue": 4729
+      },
+      {
+       "rank": 2,
+       "name": "심텍",
+       "count": 8,
+       "sumValue": 14200,
+       "avgChange": 5.09,
+       "todayChange": 5.06,
+       "todayValue": 784
+      }
+     ],
+     "tiedOut": []
+    }
+   ]
+  },
+  "2026-12-18": {
+   "from": "2026-11-16",
+   "to": "2026-12-18",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "신규상장(IPO)",
+     "stocksToday": 1,
+     "top": [
+      {
+       "rank": 1,
+       "name": "다비오",
+       "count": 1,
+       "sumValue": 17309,
+       "avgChange": 180.0,
+       "todayChange": 180.0,
+       "todayValue": 17309
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "보안주(정보)",
+     "stocksToday": 4,
+     "top": [
+      {
+       "rank": 1,
+       "name": "안랩",
+       "count": 10,
+       "sumValue": 34897,
+       "avgChange": 12.51,
+       "todayChange": 5.52,
+       "todayValue": 3452
+      },
+      {
+       "rank": 2,
+       "name": "윈스테크넷",
+       "count": 5,
+       "sumValue": 5257,
+       "avgChange": 15.68,
+       "todayChange": 6.12,
+       "todayValue": 1445
+      },
+      {
+       "rank": 3,
+       "name": "한컴위드",
+       "count": 3,
+       "sumValue": 4843,
+       "avgChange": 17.98,
+       "todayChange": 7.36,
+       "todayValue": 888
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "자동차 대표주/자동차부품",
+     "stocksToday": 3,
+     "top": [
+      {
+       "rank": 1,
+       "name": "현대모비스",
+       "count": 1,
+       "sumValue": 3221,
+       "avgChange": 5.64,
+       "todayChange": 5.64,
+       "todayValue": 3221
+      },
+      {
+       "rank": 2,
+       "name": "현대차",
+       "count": 1,
+       "sumValue": 1774,
+       "avgChange": 2.83,
+       "todayChange": 2.83,
+       "todayValue": 1774
+      },
+      {
+       "rank": 3,
+       "name": "현대글로비스",
+       "count": 1,
+       "sumValue": 697,
+       "avgChange": 2.77,
+       "todayChange": 2.77,
+       "todayValue": 697
+      }
+     ],
+     "tiedOut": []
     }
    ]
   }
