@@ -313,6 +313,10 @@ def main():
     missing_flows = [r["date"] for r in daily_reports if r["date"] not in investor_flows["days"]]
     if missing_flows:
         print(f"경고: 거래주체별 순매수가 없는 리포트 날짜 {len(missing_flows)}개 — python scripts/fetch_investor_flows.py 실행 필요: {missing_flows}")
+    # 2026-12-21: 화면 기본값이 통합(KRX+NXT)이라 NXT 값이 빠진 날은 통합에 KRX만 들어간다
+    missing_nxt = [r["date"] for r in daily_reports if r["date"] in investor_flows["days"] and "kospiNxt" not in investor_flows["days"][r["date"]]]
+    if missing_nxt:
+        print(f"경고(NXT): 넥스트레이드 순매수가 없는 리포트 날짜 {len(missing_nxt)}개(통합 = KRX만) — NXT 애프터마켓(20:00) 뒤 python scripts/fetch_investor_flows.py 실행: {missing_nxt[-5:]}")
 
     # 선물 포지션 분석(2026-12-01): 자동 분석(futures_position.py) + 그날 해석(futures_notes.json, LLM)
     fp_path, fn_path = ROOT / "data" / "futures_position.json", ROOT / "data" / "futures_notes.json"

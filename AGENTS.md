@@ -22,7 +22,7 @@ python scripts/tech_check.py [YYYY-MM-DD]       # 종목 분석 대상(최대 9�
 python scripts/fetch_recent_prices.py --today   # 그날 큰 틀 1~4위 그룹의 그날 종목만 5일 시세를 recent_prices.json에 합침(**일일 스크리닝 때 매번 실행**, 빌드 전, 약 30초, 2026-11-23 사용자 지시)
 python scripts/fetch_recent_prices.py        # 관심종목 탭 전 종목 최근 5거래일 시세(KIS KRX+NXT 통합)·코스피/코스닥 구분 → data/recent_prices.json (**사용자가 요청할 때만 실행**, 2026-11-13 사용자 지시, 약 5분)
 python scripts/fetch_us_prices.py            # 관심종목(해외) 탭용 미국 종목 최근 5거래일 시세(KIS 해외주식) → data/us_recent_prices.json (빌드 전 실행, 약 2분)
-python scripts/fetch_investor_flows.py [YYYYMMDD]   # 시황 탭 거래주체별 순매수(코스피·코스닥=KRX, 코스피200 선물·콜·풋=KIS) → data/investor_flows.json (빠진 리포트 날짜+해당일 갱신, 빌드 전 실행)
+python scripts/fetch_investor_flows.py [YYYYMMDD]   # 시황 탭 거래주체별 순매수(코스피·코스닥=KRX+NXT 따로, 화면 기본 통합 / 코스피200 선물·콜·풋=KIS) → data/investor_flows.json (빠진 날+해당일, 빌드 전·**NXT 애프터마켓 20:00 뒤** 실행, NXT 약 8분, `--no-nxt`로 생략)
 python scripts/futures_position.py            # 선물 포지션 분석(근월물·베이시스·프로그램 차익/비차익·미결제약정 + 날짜별 자동 분석) → data/futures_position.json (**일일 스크리닝 때 매번, fetch_investor_flows.py 뒤·장 마감 후**, 그날 해석은 data/futures_notes.json, 약 10초)
 python scripts/backfill_market_history.py 20260102 20260903   # 시황 탭 과거 지수만(스크리닝 없는 날) → data/market_history.json (리포트·통계 탭 영향 없음, --check로 daily_reports 값과 대조, --fill-reports로 daily_reports에 빠진 120일선 등 채움)
 python scripts/fetch_bt_raw.py 20231101 YYYYMMDD   # 분석 탭 백테스트 원본 시세(KRX 일봉·수급·지수) → data/backtest/raw (**사용자가 요청할 때만 실행**, 이어받기)

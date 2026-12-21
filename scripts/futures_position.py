@@ -11,6 +11,7 @@
      (과거 날짜의 미결제약정은 KIS에서 받을 수 없어서, 매일 스크리닝 뒤 실행해 쌓는다)
 2) 날짜별 자동 분석(결정적 규칙) → "days"
    - data/investor_flows.json 의 선물(계약)·코스피 현물(억원) 투자자별 순매수와 1)의 값을 합쳐 계산
+     코스피 현물은 KRX+넥스트레이드 통합(kospi + kospiNxt, 2026-12-21~). NXT 값이 없는 날만 KRX 값(결과의 spotSrc로 구분)
    - 외국인 현·선물 방향, 금투 차익 모양, 프로그램 차익/비차익, 베이시스, 가격·미결제약정, 월물 누적, 만기 문장을 만든다
    보완 지표(2026-12-01, skills/futures-flow/references/methods.md): 월물 추정 평균단가·평가손익, 강도 z-score(20일),
    연속 순매수/순매도·현·선물 동반 연속일, 외국인 옵션(콜·풋) 합성 해석, 베이시스 5일 평균·백워데이션 연속일
@@ -336,7 +337,7 @@ def analyze(d: str, flow_dates: list, flows: dict, market: dict) -> dict:
 
     return {
         "contract": f"{y}년 {m}월물", "code": contract_code(y, m), "expiry": exp.isoformat(), "dte": dte,
-        "fut": f, "spot": s, "notional": notional,
+        "fut": f, "spot": s, "spotSrc": flows[d].get("spotSrc", "krx") if s else None, "notional": notional,
         "cum": cum, "cumFrom": since[0] if since else None, "sum5": sum5, "sum20": sum20,
         "price": price, "chg": chg, "k200": mk.get("k200"), "basis": basis, "theoBasis": mk.get("theoBasis"),
         "oi": mk.get("oi"), "oiChg": oc, "progArb": pa, "progNonArb": pn,
@@ -503,9 +504,19 @@ def fetch_market(start: str, end: str, market: dict) -> int:
     return len(touched)
 
 
+def combine_spot(flows: dict) -> dict:
+    """코스피 현물을 KRX+넥스트레이드 통합으로 바꾼다(2026-12-21 사용자 지시: 대시보드 기본 = 통합).
+    kospiNxt가 있는 날만 kospi = KRX + NXT, spotSrc = "all". 없는 날은 KRX 그대로(spotSrc 없음 → "krx")."""
+    for v in flows.values():
+        if v.get("kospi") and v.get("kospiNxt"):
+            v["kospi"] = [a + b for a, b in zip(v["kospi"], v["kospiNxt"])]
+            v["spotSrc"] = "all"
+    return flows
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    flows = json.loads(FLOWS.read_text(encoding="utf-8"))["days"]
+    flows = combine_spot(json.loads(FLOWS.read_text(encoding="utf-8"))["days"])
     flow_dates = sorted(d for d in flows if flows[d].get("fut"))
     if not flow_dates:
         print("선물 순매수가 있는 날짜가 없습니다 — python scripts/fetch_investor_flows.py 먼저 실행")

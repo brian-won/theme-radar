@@ -17,7 +17,8 @@ description: 코스피200 선물·옵션 수급(외국인·금융투자 선물 �
 
 ### 1. 데이터 갱신 (장 마감 뒤, 그날 안에)
 ```bash
-python scripts/fetch_investor_flows.py      # 선물(계약)·콜·풋(억원)·코스피 현물(억원) 투자자별 순매수
+python scripts/fetch_investor_flows.py      # 선물(계약)·콜·풋(억원)·코스피 현물(억원, KRX+NXT) 투자자별 순매수 — NXT 애프터마켓 20:00 뒤
+# 2026-12-21~: 현물은 KRX+넥스트레이드 통합(kospi+kospiNxt)으로 분석한다(futures_position.combine_spot). 해석 문장의 '외국인 주식 순매도 N억'도 통합 값으로 쓴다.
 python scripts/futures_position.py          # KIS 근월물·코스피200·베이시스·프로그램·미결제약정 + 날짜별 자동 분석
 ```
 - 미결제약정·이론 베이시스는 실행 시점 값만 받을 수 있으므로 **그날 장 마감 뒤** 실행해야 그날 값으로 쌓인다.

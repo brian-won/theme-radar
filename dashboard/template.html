@@ -1007,7 +1007,7 @@
 
     <!-- 거래주체별 순매수 (2026-11-09 추가): 위 시황 표와 별도로 자체 기간 선택 -->
     <div class="inv-card" id="investorFlows">
-      <div class="inv-head"><h3>거래주체별 순매수</h3><span class="inv-unit">코스피·코스닥·옵션 억원, 선물 계약 · 선물·옵션 = 코스피200 · 기관 = 금융투자·보험·투신·사모·은행·기타금융·연기금 합계 · 출처 KRX(현물)·한국투자증권(선물·옵션)</span></div>
+      <div class="inv-head"><h3>거래주체별 순매수</h3><span class="inv-unit">코스피·코스닥·옵션 억원, 선물 계약 · 선물·옵션 = 코스피200(KRX) · 기관 = 금융투자·보험·투신·사모·은행·기타금융·연기금 합계 · 출처 KRX(현물)·한국투자증권(NXT 현물·선물·옵션)</span></div>
       <div class="fp-box" id="fpLatest" hidden></div>
       <div class="inv-period">
         <div class="inv-prow"><span>기간</span><select id="invFrom" aria-label="시작일"></select><span>~</span><select id="invTo" aria-label="종료일"></select><span class="inv-cnt" id="invCnt"></span></div>
@@ -1022,6 +1022,15 @@
             <button type="button" data-v="lastm" aria-pressed="false">지난 달</button>
             <button type="button" data-v="all" aria-pressed="false">전체</button>
           </div>
+        </div>
+        <!-- 2026-12-21: 현물(코스피·코스닥) 집계 범위 — 통합(KRX+넥스트레이드, 기본)·KRX·NXT. 선물·옵션은 KRX만 있어 그대로 -->
+        <div class="inv-prow"><span>현물</span>
+          <div class="inv-seg" id="invSrc" role="group" aria-label="현물 집계 범위">
+            <button type="button" data-v="all" aria-pressed="true">통합</button>
+            <button type="button" data-v="krx" aria-pressed="false">KRX</button>
+            <button type="button" data-v="nxt" aria-pressed="false">NXT</button>
+          </div>
+          <span class="inv-cnt" id="invSrcNote"></span>
         </div>
       </div>
       <div class="inv-tbox"><table class="inv-t" id="invTable"></table></div>
@@ -1751,7 +1760,26 @@
   function initInvestorFlows() {
     var box = document.getElementById('investorFlows');
     var src = SNAPSHOT.investorFlows || { days: {} };
-    var DAYS = src.days, DATES = Object.keys(DAYS).sort();
+    // 2026-12-21: 현물은 KRX(kospi)·넥스트레이드(kospiNxt) 따로 저장 → 선택한 범위로 DAYS를 다시 만든다(기본 통합 = 두 값의 합).
+    // 통합에서 NXT 값이 없는 날은 KRX 값만 쓰고(안내 문구로 알림), NXT에서는 '—'.
+    var RAW = src.days, DATES = Object.keys(RAW).sort(), DAYS = {};
+    var SRC_LABEL = { all: '통합(KRX+NXT)', krx: 'KRX', nxt: 'NXT' };
+    function buildDays(s) {
+      var noNxt = 0;
+      DATES.forEach(function (d) {
+        var r = RAW[d], o = {};
+        for (var k in r) if (!/Nxt$/.test(k)) o[k] = r[k];
+        ['kospi', 'kosdaq'].forEach(function (k) {
+          var x = r[k], n = r[k + 'Nxt'];
+          if (s === 'krx') o[k] = x;
+          else if (s === 'nxt') o[k] = n || null;
+          else o[k] = x && n ? x.map(function (v, i) { return v + n[i]; }) : x;
+        });
+        if (!r.kospiNxt) noNxt++;
+        DAYS[d] = o;
+      });
+      return noNxt;
+    }
     if (!DATES.length) { box.innerHTML = '<p class="inv-empty">거래주체별 데이터가 없습니다(scripts/fetch_investor_flows.py 실행 필요).</p>'; return; }
     var NAMES = ['개인', '외국인', '기관', '금융투자', '투신', '연기금'];
     // 시장(2026-11-11 선물·콜옵션·풋옵션 추가 — 코스피200, KIS). 선물은 계약 수, 나머지는 억원. 선물·옵션 값이 없는 날은 '—'.
@@ -1890,7 +1918,7 @@
         (z != null ? fpStat('강도 z (20일)', fp2(z), Math.abs(z) >= 2 ? cls(z) : '',
           (a.streak ? Math.abs(a.streak) + '일 연속 순' + (a.streak > 0 ? '매수' : '매도') : '') + (a.dual ? ' · 쌍끌이 ' + Math.abs(a.dual) + '일' : ''),
           Math.abs(z) >= 2 ? '최근 한 달 중 손꼽히게 큰 거래(±2 넘으면 드묾)' : Math.abs(z) >= 1 ? '평소보다 큰 편' : '평소 수준') : '') +
-        fpStat('외국인 현물(코스피)', a.spot ? fmt(a.spot[1]) + '억' : '—', a.spot ? cls(a.spot[1]) : '', '',
+        fpStat('외국인 현물(코스피' + (a.spotSrc === 'all' ? '·통합' : '·KRX') + ')', a.spot ? fmt(a.spot[1]) + '억' : '—', a.spot ? cls(a.spot[1]) : '', '',
           a.spot ? (a.spot[1] > 0 ? '주식을 샀어요' : '주식을 팔았어요') + (a.spot[1] && f1 && (a.spot[1] > 0) !== (f1 > 0) ? ' · 선물과 반대 방향' : '') : '') +
         fpStat('금융투자 선물', fmt(a.fut[3]) + '계약', cls(a.fut[3]), a.spot ? '현물 ' + fmt(a.spot[3]) + '억' : '',
           '증권사 자기 돈 거래. 대부분 기계적 거래라 방향 신호로는 약해요') +
@@ -2022,6 +2050,15 @@
     table.addEventListener('click', function (e) { var r = e.target.closest('tr.inv-pick'); if (r) pick(r.dataset.d); });
     table.addEventListener('keydown', function (e) { var r = e.target.closest('tr.inv-pick'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(r.dataset.d); } });
     mktG.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; press(mktG, b); st.mkt = b.dataset.v; drawChart(period()); });
+    // 현물 집계 범위(통합·KRX·NXT, 2026-12-21). 기본 통합, 새로 열면 다시 통합.
+    var srcG = document.getElementById('invSrc'), srcNote = document.getElementById('invSrcNote');
+    function setSrc(s) {
+      var miss = buildDays(s);
+      srcNote.textContent = '코스피·코스닥 = ' + SRC_LABEL[s] + ' 체결' +
+        (s === 'all' && miss ? ' · NXT 값이 없는 ' + miss + '일은 KRX만' : s === 'nxt' && miss ? ' · NXT 값이 없는 ' + miss + '일은 —' : '');
+    }
+    srcG.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; press(srcG, b); setSrc(b.dataset.v); render(); });
+    setSrc('all');
     window.addEventListener('resize', function () { tip.hidden = true; });
     // 탭이 숨겨져 폭 0으로 그려졌거나 화면 폭이 바뀌면 실제 폭으로 다시 그린다(2026-12-01 픽셀 폭 그래프)
     if (window.ResizeObserver) new ResizeObserver(function () { if (host.clientWidth && host.clientWidth !== chartW) drawChart(period()); }).observe(host);
