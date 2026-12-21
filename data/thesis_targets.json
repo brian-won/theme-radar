@@ -24712,6 +24712,118 @@
      "tiedOut": []
     }
    ]
+  },
+  "2026-12-21": {
+   "from": "2026-11-17",
+   "to": "2026-12-21",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "반도체 관련주",
+     "stocksToday": 6,
+     "top": [
+      {
+       "rank": 1,
+       "name": "SK스퀘어",
+       "count": 6,
+       "sumValue": 32423,
+       "avgChange": 6.3,
+       "todayChange": 3.09,
+       "todayValue": 3542
+      },
+      {
+       "rank": 2,
+       "name": "SK",
+       "count": 6,
+       "sumValue": 6352,
+       "avgChange": 6.65,
+       "todayChange": 4.14,
+       "todayValue": 937
+      },
+      {
+       "rank": 3,
+       "name": "삼성전자",
+       "count": 5,
+       "sumValue": 267109,
+       "avgChange": 4.41,
+       "todayChange": 4.55,
+       "todayValue": 57587
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "로봇",
+     "stocksToday": 6,
+     "top": [
+      {
+       "rank": 1,
+       "name": "레인보우로보틱스",
+       "count": 7,
+       "sumValue": 19670,
+       "avgChange": 10.32,
+       "todayChange": 4.36,
+       "todayValue": 2014
+      },
+      {
+       "rank": 2,
+       "name": "현대오토에버",
+       "count": 5,
+       "sumValue": 7562,
+       "avgChange": 10.97,
+       "todayChange": 15.37,
+       "todayValue": 2986
+      },
+      {
+       "rank": 3,
+       "name": "현대모비스",
+       "count": 4,
+       "sumValue": 13056,
+       "avgChange": 8.48,
+       "todayChange": 8.86,
+       "todayValue": 4947
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "보안주(정보)",
+     "stocksToday": 5,
+     "top": [
+      {
+       "rank": 1,
+       "name": "엑스게이트",
+       "count": 7,
+       "sumValue": 17077,
+       "avgChange": 9.27,
+       "todayChange": 10.94,
+       "todayValue": 1435
+      },
+      {
+       "rank": 2,
+       "name": "윈스테크넷",
+       "count": 6,
+       "sumValue": 6530,
+       "avgChange": 14.53,
+       "todayChange": 8.75,
+       "todayValue": 1273
+      },
+      {
+       "rank": 3,
+       "name": "드림시큐리티",
+       "count": 5,
+       "sumValue": 6352,
+       "avgChange": 6.71,
+       "todayChange": 9.33,
+       "todayValue": 2391
+      }
+     ],
+     "tiedOut": []
+    }
+   ]
   }
  }
 }
