@@ -1,6 +1,6 @@
 {
   "_note": "캘린더 탭 이벤트 원본. 형식·갱신 규칙은 skills/catalyst-calendar/SKILL.md. date/time은 현지 날짜·시각(tz: ET=미국 동부, KST, CET, JST, PT). 한국 시간(kst)은 build_dashboard.py가 계산해 넣으므로 여기 적지 않는다. metrics[].actual은 발표 전 null, 발표 후 값을 채운다. stars(1~3)는 시장 가격 영향 순 중요도(Claude 1차 판단). 사용자가 바꾼 등급은 starRules[series]에 저장하고 같은 series의 이후 이벤트에도 적용한다.",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "macroMonths": [
     "2026-11",
     "2026-12"
@@ -917,7 +917,9 @@
         "드림시큐리티",
         "엑스게이트",
         "페스카로",
-        "윈스테크넷"
+        "윈스테크넷",
+        "안랩",
+        "한컴위드"
       ],
       "note": "12/21 3위 보안 재료. 4대 시중은행·SC제일은행까지 해킹 개인정보 유출이 이어지자 금융위가 정부서울청사에서 5대 지주·은행 관계자를 불러 대책 보완을 논의한다. 전 금융권 580여곳 전수점검은 12/31까지 진행.",
       "source": {
@@ -925,7 +927,42 @@
         "url": "https://biz.sbs.co.kr/amp/article/20000353601"
       },
       "addedOn": "2026-12-21",
-      "addedFrom": "2026-12-21 스크리닝 3위 보안주(정보)",
+      "addedFrom": "2026-12-21 스크리닝 3위 보안주(정보) · 2026-12-22 스크리닝 1위 보안주(정보)",
+      "result": {
+        "summary": "금융위가 5대 금융지주·은행을 불러 비공개 회의를 열었고 논의 내용은 공개되지 않았다(12/22 밤 기준 결과 보도 없음). 같은 날 보안주 51개 중 44개가 오르며 안랩·한컴위드·엔키화이트햇 등 보안주가 큰 틀 1위로 강세를 보였다.",
+        "source": {
+          "label": "SBS Biz 금융위 5대 지주·은행 소집 보도",
+          "url": "https://biz.sbs.co.kr/amp/article/20000353601"
+        },
+        "checkedOn": "2026-12-22"
+      }
+    },
+    {
+      "id": "2027-01-11-jpm-healthcare",
+      "date": "2027-01-11",
+      "endDate": "2027-01-14",
+      "time": null,
+      "tz": "PT",
+      "kind": "theme",
+      "country": "US",
+      "stars": 2,
+      "series": "jpm-healthcare",
+      "confirmed": true,
+      "title": "제45회 JP모건 헬스케어 콘퍼런스(샌프란시스코)",
+      "frames": [
+        "제약/바이오"
+      ],
+      "stocks": [
+        "넥스아이"
+      ],
+      "note": "12/22 3위 제약/바이오 재료. 넥스아이가 이 행사에서 글로벌 제약사와 면역항암 후보물질 기술이전을 협의한다는 기대에 급등했다. 국내 바이오 기업 기술이전·발표 일정이 몰리는 행사.",
+      "source": {
+        "label": "Johnson & Johnson 보도자료(45th Annual J.P. Morgan Healthcare Conference 참가)",
+        "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-to-participate-in-the-45th-annual-j-p-morgan-healthcare-conference"
+      },
+      "addedOn": "2026-12-22",
+      "addedFrom": "2026-12-22 스크리닝 3위 제약/바이오",
+      "metrics": [],
       "result": null
     }
   ]

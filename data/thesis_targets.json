@@ -418,6 +418,10 @@
    "ticker": "0001A0",
    "market": "KOSDAQ"
   },
+  "데스틴파워": {
+   "ticker": "273940",
+   "market": "KOSDAQ"
+  },
   "동국생명과학": {
    "ticker": "303810",
    "market": "KOSDAQ"
@@ -640,6 +644,10 @@
   },
   "삼성에스디에스": {
    "ticker": "018260",
+   "market": "KOSPI"
+  },
+  "삼성에피스홀딩스": {
+   "ticker": "0126Z0",
    "market": "KOSPI"
   },
   "삼성전기": {
@@ -912,6 +920,10 @@
   },
   "엔비알모션": {
    "ticker": "0004V0",
+   "market": "KOSDAQ"
+  },
+  "엔키화이트햇": {
+   "ticker": "0091L0",
    "market": "KOSDAQ"
   },
   "엘리스": {
@@ -24756,7 +24768,7 @@
     {
      "rank": 2,
      "theme": "로봇",
-     "stocksToday": 6,
+     "stocksToday": 7,
      "top": [
       {
        "rank": 1,
@@ -24819,6 +24831,102 @@
        "avgChange": 6.71,
        "todayChange": 9.33,
        "todayValue": 2391
+      }
+     ],
+     "tiedOut": []
+    }
+   ]
+  },
+  "2026-12-22": {
+   "from": "2026-11-18",
+   "to": "2026-12-22",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "보안주(정보)",
+     "stocksToday": 4,
+     "top": [
+      {
+       "rank": 1,
+       "name": "안랩",
+       "count": 11,
+       "sumValue": 40782,
+       "avgChange": 11.97,
+       "todayChange": 6.52,
+       "todayValue": 5885
+      },
+      {
+       "rank": 2,
+       "name": "엑스게이트",
+       "count": 8,
+       "sumValue": 18036,
+       "avgChange": 8.51,
+       "todayChange": 3.19,
+       "todayValue": 959
+      },
+      {
+       "rank": 3,
+       "name": "엔키화이트햇",
+       "count": 4,
+       "sumValue": 27906,
+       "avgChange": 16.12,
+       "todayChange": 5.77,
+       "todayValue": 5663
+      }
+     ],
+     "tiedOut": [
+      "한컴위드"
+     ]
+    },
+    {
+     "rank": 2,
+     "theme": "신규상장(IPO)",
+     "stocksToday": 1,
+     "top": [
+      {
+       "rank": 1,
+       "name": "데스틴파워",
+       "count": 1,
+       "sumValue": 10688,
+       "avgChange": 32.0,
+       "todayChange": 32.0,
+       "todayValue": 10688
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 3,
+     "theme": "제약/바이오",
+     "stocksToday": 6,
+     "top": [
+      {
+       "rank": 1,
+       "name": "삼성바이오로직스",
+       "count": 4,
+       "sumValue": 4315,
+       "avgChange": 4.31,
+       "todayChange": 3.15,
+       "todayValue": 1037
+      },
+      {
+       "rank": 2,
+       "name": "셀트리온",
+       "count": 3,
+       "sumValue": 4961,
+       "avgChange": 3.3,
+       "todayChange": 2.89,
+       "todayValue": 1368
+      },
+      {
+       "rank": 3,
+       "name": "삼성에피스홀딩스",
+       "count": 2,
+       "sumValue": 2446,
+       "avgChange": 11.79,
+       "todayChange": 15.01,
+       "todayValue": 1844
       }
      ],
      "tiedOut": []
