@@ -326,6 +326,10 @@
    "ticker": "0161M0",
    "market": "KOSDAQ"
   },
+  "넥스아이": {
+   "ticker": "493410",
+   "market": "KOSDAQ"
+  },
   "넥스틸": {
    "ticker": "092790",
    "market": "KOSPI"
@@ -348,6 +352,10 @@
   },
   "뉴프렉스": {
    "ticker": "085670",
+   "market": "KOSDAQ"
+  },
+  "다비오": {
+   "ticker": "0012G0",
    "market": "KOSDAQ"
   },
   "다스코": {
@@ -934,6 +942,10 @@
    "ticker": "066970",
    "market": "KOSPI"
   },
+  "엠디에스코리아": {
+   "ticker": "0159M0",
+   "market": "KOSDAQ"
+  },
   "엠에스바이오": {
    "ticker": "0013Y0",
    "market": "KOSDAQ"
@@ -1056,6 +1068,10 @@
   },
   "인제니아테라퓨틱스(Reg.S)": {
    "ticker": "950260",
+   "market": "KOSDAQ"
+  },
+  "인터엑스": {
+   "ticker": "480200",
    "market": "KOSDAQ"
   },
   "인텔리빅스": {
@@ -24899,7 +24915,7 @@
     {
      "rank": 3,
      "theme": "제약/바이오",
-     "stocksToday": 6,
+     "stocksToday": 5,
      "top": [
       {
        "rank": 1,
@@ -24921,12 +24937,131 @@
       },
       {
        "rank": 3,
-       "name": "삼성에피스홀딩스",
+       "name": "넥스아이",
+       "count": 1,
+       "sumValue": 859,
+       "avgChange": 13.72,
+       "todayChange": 13.72,
+       "todayValue": 859
+      }
+     ],
+     "tiedOut": [
+      "마크로젠",
+      "펩트론"
+     ]
+    }
+   ]
+  },
+  "2026-12-23": {
+   "from": "2026-11-19",
+   "to": "2026-12-23",
+   "days": 25,
+   "themes": [
+    {
+     "rank": 1,
+     "theme": "신규상장(IPO)",
+     "stocksToday": 3,
+     "top": [
+      {
+       "rank": 1,
+       "name": "다비오",
        "count": 2,
-       "sumValue": 2446,
-       "avgChange": 11.79,
-       "todayChange": 15.01,
-       "todayValue": 1844
+       "sumValue": 19829,
+       "avgChange": 91.78,
+       "todayChange": 3.57,
+       "todayValue": 2520
+      },
+      {
+       "rank": 2,
+       "name": "엠디에스코리아",
+       "count": 1,
+       "sumValue": 8593,
+       "avgChange": 22.26,
+       "todayChange": 22.26,
+       "todayValue": 8593
+      },
+      {
+       "rank": 3,
+       "name": "인터엑스",
+       "count": 1,
+       "sumValue": 2109,
+       "avgChange": 29.91,
+       "todayChange": 29.91,
+       "todayValue": 2109
+      }
+     ],
+     "tiedOut": []
+    },
+    {
+     "rank": 2,
+     "theme": "원자력발전",
+     "stocksToday": 6,
+     "top": [
+      {
+       "rank": 1,
+       "name": "두산에너빌리티",
+       "count": 1,
+       "sumValue": 6818,
+       "avgChange": 10.21,
+       "todayChange": 10.21,
+       "todayValue": 6818
+      },
+      {
+       "rank": 2,
+       "name": "현대건설",
+       "count": 1,
+       "sumValue": 1235,
+       "avgChange": 9.38,
+       "todayChange": 9.38,
+       "todayValue": 1235
+      },
+      {
+       "rank": 3,
+       "name": "한전기술",
+       "count": 1,
+       "sumValue": 1146,
+       "avgChange": 15.62,
+       "todayChange": 15.62,
+       "todayValue": 1146
+      }
+     ],
+     "tiedOut": [
+      "비에이치아이",
+      "강원에너지",
+      "한국전력"
+     ]
+    },
+    {
+     "rank": 3,
+     "theme": "보안주(정보)",
+     "stocksToday": 3,
+     "top": [
+      {
+       "rank": 1,
+       "name": "지니언스",
+       "count": 7,
+       "sumValue": 20403,
+       "avgChange": 12.53,
+       "todayChange": 5.11,
+       "todayValue": 770
+      },
+      {
+       "rank": 2,
+       "name": "엔키화이트햇",
+       "count": 5,
+       "sumValue": 37085,
+       "avgChange": 15.52,
+       "todayChange": 13.11,
+       "todayValue": 9179
+      },
+      {
+       "rank": 3,
+       "name": "라온시큐어",
+       "count": 5,
+       "sumValue": 3865,
+       "avgChange": 14.95,
+       "todayChange": 11.49,
+       "todayValue": 776
       }
      ],
      "tiedOut": []

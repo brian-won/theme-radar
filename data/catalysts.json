@@ -1,6 +1,6 @@
 {
   "_note": "캘린더 탭 이벤트 원본. 형식·갱신 규칙은 skills/catalyst-calendar/SKILL.md. date/time은 현지 날짜·시각(tz: ET=미국 동부, KST, CET, JST, PT). 한국 시간(kst)은 build_dashboard.py가 계산해 넣으므로 여기 적지 않는다. metrics[].actual은 발표 전 null, 발표 후 값을 채운다. stars(1~3)는 시장 가격 영향 순 중요도(Claude 1차 판단). 사용자가 바꾼 등급은 starRules[series]에 저장하고 같은 series의 이후 이벤트에도 적용한다.",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "macroMonths": [
     "2026-11",
     "2026-12"
@@ -581,15 +581,15 @@
         {
           "label": "PCE 전년비",
           "unit": "%",
-          "forecast": null,
-          "previous": null,
+          "forecast": 3.7,
+          "previous": 3.8,
           "actual": null
         },
         {
           "label": "근원 PCE 전년비",
           "unit": "%",
-          "forecast": null,
-          "previous": null,
+          "forecast": 3.3,
+          "previous": 3.3,
           "actual": null
         },
         {
@@ -962,6 +962,35 @@
       },
       "addedOn": "2026-12-22",
       "addedFrom": "2026-12-22 스크리닝 3위 제약/바이오",
+      "metrics": [],
+      "result": null
+    },
+    {
+      "id": "2026-12-23-fsc-quantum-security",
+      "date": "2026-12-23",
+      "time": null,
+      "tz": "KST",
+      "kind": "theme",
+      "country": "KR",
+      "stars": 1,
+      "series": "kr-fin-security",
+      "confirmed": false,
+      "title": "금융위원회, 전 금융권 양자보안 간담회(양자내성암호 전환 논의)",
+      "frames": [
+        "보안주(정보)"
+      ],
+      "stocks": [
+        "엔키화이트햇",
+        "라온시큐어",
+        "지니언스"
+      ],
+      "note": "12/23 3위 보안 재료. 금융위원장 주재로 관계기관·업권별 협회가 모여 양자내성암호(PQC) 전환 우선순위와 공동 기준·일정을 논의하는 첫 회의로 예고됐다.",
+      "source": {
+        "label": "보안뉴스 '금융권, 양자 위협에 공동 대응 나선다'",
+        "url": "https://www.boannews.com/news/articleView.html?idxno=148114"
+      },
+      "addedOn": "2026-12-23",
+      "addedFrom": "2026-12-23 스크리닝 3위 보안주(정보)",
       "metrics": [],
       "result": null
     }
